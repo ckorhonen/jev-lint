@@ -142,7 +142,12 @@ test("TypeSafe bounds a stalled transport and body even when cancellation is ign
   }
 });
 
-test("hosted TypeSafe dispatches eight files in one wave and preserves input order", async () => {
+test.each([
+  { reviewBatch: false, expectedParallel: 8 },
+  { reviewBatch: true, expectedParallel: 16 },
+])("hosted TypeSafe permits $expectedParallel concurrent checks and preserves input order", async ({ reviewBatch, expectedParallel }) => {
+  const files = Array.from({ length: 17 }, (_, i) => ({ ...changes[0], filePath: `/tmp/hosted-wave-${i}.ts` }));
+
   process.env.JEV_LINT_PROVIDER = "typesafe";
   process.env.TYPESAFE_BASE_URL = "https://api.typesafe.ai";
   process.env.TYPESAFE_API_KEY = "test-fixture";
@@ -154,7 +159,8 @@ test("hosted TypeSafe dispatches eight files in one wave and preserves input ord
         active++;
         peak = Math.max(peak, active);
         const { state } = JSON.parse(String(init?.body));
-        await Bun.sleep(state.file_path === changes[0].filePath ? 20 : 1);
+        expect(state.added_code).toBe(files[0].addedCode);
+        await Bun.sleep(state.file_path === files[0].filePath ? 20 : 1);
         active--;
         return Response.json({ model: "test", answers: {}, usage: { input_tokens: 1, output_tokens: 0 } });
       },
@@ -162,10 +168,10 @@ test("hosted TypeSafe dispatches eight files in one wave and preserves input ord
     ),
   );
   try {
-    const results = await runChecks(changes, { timeoutMs: 1000 });
-    expect(peak).toBe(8);
-    expect(mock).toHaveBeenCalledTimes(8);
-    expect(results.map((r) => r.ok && r.value?.filePath)).toEqual(changes.map((c) => c.filePath));
+    const results = await runChecks(files, { timeoutMs: 1000, reviewBatch });
+    expect(peak).toBe(expectedParallel);
+    expect(mock).toHaveBeenCalledTimes(files.length);
+    expect(results.map((r) => r.ok && r.value?.filePath)).toEqual(files.map((c) => c.filePath));
   } finally {
     mock.mockRestore();
   }

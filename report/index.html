@@ -251,6 +251,19 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:12.5px}
     <p>The old gate asked about boolean traps on 74 files and raised zero warnings. The new gate skipped the question on all 183 files. The grader labeled zero boolean traps, so sensitivity to fresh positive cases remains unknown. Both versions produced 140 true positives, 29 false positives and 42 misses across all rules and both rounds. Observed p95 rose 3.5 ms. Its paired 95% bootstrap interval ranged from 49 ms faster to 128 ms slower.</p>
   </section>
 
+  <section class="entry" id="boolean-trap-tail-20261128">
+    <p class="eyebrow">28 Nov 2026 · Tracing queued TypeSafe reviews</p>
+    <h2>Sharing one connection across a PR's file checks</h2>
+    <p>In the first trace, a ninth file waited 55–113 ms for a request slot. In smaller reviews, the longest wait was typically between provider dispatch and response headers. The candidate admits up to 16 files per hosted review batch and multiplexes their unchanged JSON requests over a shared HTTP/2 session. Edit hooks still use their original transport and concurrency.</p>
+    <div class="table"><table><thead><tr><th>Paired comparison</th><th>p95</th><th>Precision</th><th>Recall</th><th>Completed</th><th>USD/review</th></tr></thead><tbody>
+    <tr><th>Diff-aware gate</th><td>335 ms</td><td>100.0%</td><td>90.00%</td><td>160/160</td><td>$0.0006248</td></tr>
+    <tr><th>HTTP/2 worker</th><td>239 ms</td><td>100.0%</td><td>90.00%</td><td>160/160</td><td>$0.0006248</td></tr>
+    <tr><th>Earlier shipped gate</th><td>345 ms</td><td>88.7%</td><td>78.75%</td><td>160/160</td><td>$0.0006248</td></tr>
+    <tr><th>HTTP/2 worker</th><td>246 ms</td><td>100.0%</td><td>90.00%</td><td>160/160</td><td>$0.0006248</td></tr>
+    </tbody></table></div>
+    <p>Each pair covers eight counterbalanced rounds on the same 20 pinned challenge PRs. Quality scores the audited file in each PR. Timing and cost cover all changed TypeScript files. Both arms used the same token-only recorder. The receipt includes per-PR results, percentiles, bootstrap intervals and exploratory trials.</p>
+  </section>
+
   <section class="entry" id="boolean-trap-diff-20261128">
     <p class="eyebrow">28 Nov 2026 · Diff-aware boolean-trap gate</p>
     <h2>Distinguishing an added flag from a carried-over call</h2>

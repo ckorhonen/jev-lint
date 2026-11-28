@@ -10,6 +10,18 @@ function mark(phase: string, request?: number) {
 }
 if (path) {
   mark("hook_preload");
+  // The hosted PR worker constructs a Response from an HTTP/2 stream. Capture
+  // its usage too, leaving fetch responses to the per-request observer below.
+  const observedFetch = new WeakSet<Response>();
+  const readJson = Response.prototype.json;
+  Response.prototype.json = async function () {
+    const data = await readJson.call(this);
+    if (!observedFetch.has(this) && data?.answers && typeof data.usage?.input_tokens === "number") {
+      mark("response_decoded");
+      appendFileSync(path, `${JSON.stringify(data.usage)}\n`);
+    }
+    return data;
+  };
   const original = globalThis.fetch;
   globalThis.fetch = Object.assign(
     async (...args: Parameters<typeof fetch>) => {
@@ -25,6 +37,7 @@ if (path) {
       }
       mark("response_headers", request);
       if (response.ok) {
+        observedFetch.add(response);
         const read = response.json.bind(response);
         response.json = async () => {
           const data = await read();

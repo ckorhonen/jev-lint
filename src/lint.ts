@@ -180,6 +180,7 @@ export async function lintChange(
   opts: {
     timeoutMs?: number;
     retries?: number;
+    postReview?: ReturnType<typeof import("./reviewTransport").createReviewPost>;
     thresholds?: typeof THRESHOLDS;
     packs?: Pack[];
     cwd?: string;
