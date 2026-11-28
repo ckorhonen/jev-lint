@@ -5,10 +5,10 @@ import { createInterface } from "node:readline";
 import { Readable } from "node:stream";
 import { MAX_REVIEW_BATCH, runChecks } from "./checks";
 import { extractChanges } from "./extract";
-import { isInsideRepo } from "./findingsLog";
 import { clearRepoCache } from "./repoRules";
 import { createReviewPost } from "./reviewTransport";
 import { clearGateCache } from "./ruleGate";
+import { isInsideRepo } from "./scope";
 
 // Read the pipe without waiting for EOF, including on Bun 1.2.
 async function* stdinChunks() {
