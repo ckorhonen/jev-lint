@@ -23,6 +23,7 @@ export type Rule = {
   false: string;
   fix: string;
   when?: string[];
+  gateKind?: "positional-booleans";
   paths?: string[];
   // Glob patterns (matched against the file's full path) where the rule is never asked,
   // e.g. test files for a rule that only makes sense in production code.
@@ -139,8 +140,8 @@ export function rulePathsMatch(rule: Rule, relPath: string): boolean {
   return !rule.paths?.length || rule.paths.some((glob) => matchesGlob(glob, relPath));
 }
 
-export function gateRules(ruleSet: RuleSet, code: string): RuleSet {
-  return { ...ruleSet, rules: ruleSet.rules.filter((r) => ruleApplies(r, code)) };
+export function gateRules(ruleSet: RuleSet, code: string, unchangedLines?: number[]): RuleSet {
+  return { ...ruleSet, rules: ruleSet.rules.filter((rule) => ruleApplies(rule, code, unchangedLines)) };
 }
 
 export function buildQuestions(ruleSet: RuleSet): Record<string, NoulQuestion> {
@@ -195,7 +196,7 @@ export async function lintChange(
   if (!ruleSet || !change.addedCode.trim() || change.addedCode.length > MAX_ADDED_CHARS) return undefined;
 
   const gate = opts.gate ?? process.env.JEV_LINT_GATE !== "off";
-  const asked = gate ? gateRules(ruleSet, change.addedCode) : ruleSet;
+  const asked = gate ? gateRules(ruleSet, change.addedCode, change.unchangedFlagLines) : ruleSet;
   const state = { language: ruleSet.language, file_path: change.filePath, added_code: change.addedCode };
   const started = performance.now();
   const response = asked.rules.length
