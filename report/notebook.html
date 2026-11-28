@@ -193,6 +193,7 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:12.5px}
 
   <section id="answer">
     <h2>Current answer</h2>
+    <p><a href="#boolean-trap-fresh-20261128">Fresh PR comparison</a> found equal full-pack precision and recall, with 1.4% lower review cost.</p>
     <p><a href="#boolean-trap-20261128">Boolean-trap review</a> removed three noisy warnings in two paired runs and retained the actionable warning.</p>
     <p><a href="#typesafe-stream-20261128">Queued TypeSafe PR reviews</a> completed 184/184 reviews with 304 ms pooled p95.</p>
     <div class="verdict">
@@ -238,6 +239,16 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:12.5px}
     <h3>Speed</h3>
     <p class="note">Median seconds per check on the held-out edits. Jev also costs less ($0.76 vs $2.41 per 10,000 single-pack checks for Luna), but at these prices cost is not the deciding factor; the extra second or more per edit is.</p>
     {{CHART_LATENCY}}
+  </section>
+
+  <section class="entry" id="boolean-trap-fresh-20261128">
+    <p class="eyebrow">28 Nov 2026 · Fresh public PR cohort</p>
+    <h2>The narrower gate saved tokens on 46 fresh PRs</h2>
+    <p>We froze 183 changed TypeScript files from Ky, Got, Zod and TanStack Query before comparing the two rule versions. Each PR ran twice per version in alternating arm order. A separate grader labeled every file without seeing predictions. The original 46 PRs and their input hashes were excluded.</p>
+    <div class="table"><table><thead><tr><th>46 PRs × 2 runs</th><th>Precision</th><th>Recall</th><th>p50</th><th>p95</th><th>Completed</th><th>USD/review</th></tr></thead><tbody>
+    <tr><th>Previous gate</th><td>82.8%</td><td>76.9%</td><td>126 ms</td><td>257 ms</td><td>92/92</td><td>$0.0004733</td></tr>
+    <tr><th>Narrower gate</th><td>82.8%</td><td>76.9%</td><td>115 ms</td><td>260 ms</td><td>92/92</td><td>$0.0004667</td></tr></tbody></table></div>
+    <p>The old gate asked about boolean traps on 74 files and raised zero warnings. The new gate skipped the question on all 183 files. The grader labeled zero boolean traps, so sensitivity to fresh positive cases remains unknown. Both versions produced 140 true positives, 29 false positives and 42 misses across all rules and both rounds. Observed p95 rose 3.5 ms. Its paired 95% bootstrap interval ranged from 49 ms faster to 128 ms slower.</p>
   </section>
 
   <section class="entry" id="boolean-trap-20261128">
