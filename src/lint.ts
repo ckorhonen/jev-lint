@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
+import { assignedFlagCall } from "./booleanTrapGate";
 import type { ChangedFile } from "./extract";
 import { askNouls, type JudgeProvider, type NoulQuestion } from "./jev";
 import { findRepoConfig } from "./repoRules";
@@ -24,6 +25,7 @@ export type Rule = {
   fix: string;
   when?: string[];
   gateKind?: "positional-booleans";
+  assignedCallQuestion?: string;
   paths?: string[];
   // Glob patterns (matched against the file's full path) where the rule is never asked,
   // e.g. test files for a rule that only makes sense in production code.
@@ -144,9 +146,24 @@ export function gateRules(ruleSet: RuleSet, code: string, unchangedLines?: numbe
   return { ...ruleSet, rules: ruleSet.rules.filter((rule) => ruleApplies(rule, code, unchangedLines)) };
 }
 
-export function buildQuestions(ruleSet: RuleSet): Record<string, NoulQuestion> {
+export function assignedCallFor(ruleSet: RuleSet, code: string, unchangedLines?: number[]) {
+  return ruleSet.rules.some((rule) => rule.gateKind === "positional-booleans" && rule.assignedCallQuestion)
+    ? assignedFlagCall(code, unchangedLines)
+    : undefined;
+}
+
+export function buildQuestions(ruleSet: RuleSet, call?: ReturnType<typeof assignedFlagCall>): Record<string, NoulQuestion> {
   return Object.fromEntries(
-    ruleSet.rules.map((rule) => [rule.id, { type: "noul", instructions: rule.question, criteria: { true: rule.true, false: rule.false } }]),
+    ruleSet.rules.map((rule) => {
+      const instructions =
+        call && rule.gateKind === "positional-booleans" && rule.assignedCallQuestion
+          ? rule.assignedCallQuestion
+              .replace("{callee}", () => call.name)
+              .replace("{first}", String(call.positions[0]))
+              .replace("{second}", String(call.positions[1]))
+          : rule.question;
+      return [rule.id, { type: "noul", instructions, criteria: { true: rule.true, false: rule.false } }];
+    }),
   );
 }
 
@@ -198,10 +215,11 @@ export async function lintChange(
 
   const gate = opts.gate ?? process.env.JEV_LINT_GATE !== "off";
   const asked = gate ? gateRules(ruleSet, change.addedCode, change.unchangedFlagLines) : ruleSet;
+  const call = assignedCallFor(asked, change.addedCode, change.unchangedFlagLines);
   const state = { language: ruleSet.language, file_path: change.filePath, added_code: change.addedCode };
   const started = performance.now();
   const response = asked.rules.length
-    ? await askNouls(state, buildQuestions(asked), opts)
+    ? await askNouls(state, buildQuestions(asked, call), opts)
     : { answers: {}, usage: { input_tokens: 0, output_tokens: 0 }, model: "gated" };
   const latencyMs = performance.now() - started;
 
@@ -226,7 +244,7 @@ export async function lintChange(
         probability,
         tier,
         fix: rule.fix,
-        evidence: warningEvidence(rule, change.addedCode),
+        evidence: warningEvidence(rule, change.addedCode, call),
         ...(rule.when ? { when: rule.when } : {}),
       });
   }

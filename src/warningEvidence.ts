@@ -1,3 +1,4 @@
+import type { AssignedFlagCall } from "./booleanTrapGate";
 import type { Rule } from "./lint";
 import { firstGateMatch } from "./ruleGate";
 
@@ -26,7 +27,13 @@ function booleanExample(code: string): Omit<WarningEvidence, "reason"> {
   return { detail: "Model judgment only. Check that multiple flags belong to the same call or signature before editing." };
 }
 
-export function warningEvidence(rule: Rule, code: string): WarningEvidence {
+export function warningEvidence(rule: Rule, code: string, call?: AssignedFlagCall): WarningEvidence {
+  if (rule.id === "ts-boolean-trap" && call)
+    return {
+      reason: rule.true,
+      snippetLine: call.snippetLine,
+      detail: `${call.name} passes boolean literals at positions ${call.positions.join(", ")}.`,
+    };
   if (rule.id === "ts-boolean-trap") return { reason: rule.true, ...booleanExample(code) };
   const at = firstGateMatch(rule.when, code);
   return {

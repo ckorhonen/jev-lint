@@ -90,6 +90,7 @@
     {
       "id": "ts-boolean-trap",
       "gateKind": "positional-booleans",
+      "assignedCallQuestion": "In the added call to {callee}, are arguments {first} and {second} unnamed positional boolean flags?",
       "question": "Does `added_code` call or define a function with two or more boolean positional parameters, so call sites read like `createUser(name, true, false)` and the meaning of each flag is unclear?",
       "true": "A function signature or call passes several bare boolean flags positionally.",
       "false": "Flags are passed in a named options object, or functions take at most one boolean.",

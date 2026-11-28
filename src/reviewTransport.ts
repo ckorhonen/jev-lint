@@ -35,10 +35,14 @@ export function createReviewPost(openConnection = () => connect(origin)) {
       return fetch(url, init);
     return new Promise((resolve, reject) => {
       init.signal.throwIfAborted();
-      const stream = connection().request({
+      const client = connection();
+      const compress = init.body.length >= 4096;
+      const body = compress ? Bun.gzipSync(init.body, { level: 1 }) : init.body;
+      const stream = client.request({
         ":method": "POST",
         ":path": "/v1/systemone",
         ...Object.fromEntries(new Headers(init.headers)),
+        ...(compress ? { "content-encoding": "gzip" } : {}),
       });
       const abort = () => stream.destroy(new Error("TypeSafe request aborted"));
       init.signal.addEventListener("abort", abort, { once: true });
@@ -56,7 +60,7 @@ export function createReviewPost(openConnection = () => connect(origin)) {
         if (empty) stream.resume();
         resolve(new Response(empty ? null : (Readable.toWeb(stream) as unknown as ReadableStream), { status, headers: responseHeaders }));
       });
-      stream.end(init.body);
+      stream.end(body);
     });
   };
 }

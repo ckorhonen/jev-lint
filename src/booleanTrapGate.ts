@@ -6,9 +6,9 @@ function literalCall(line: string) {
   if (!call) return;
   const args = call[2].split(",").map((s) => s.trim());
   if (!args.every((a) => /^[\w$]+(?:\.[\w$]+(?:\(\))?|\[[\w$]+\])*$/.test(a))) return;
-  const first = args.findIndex((a) => a === "true" || a === "false");
-  if (first < 0 || args.slice(first).filter((a) => a === "true" || a === "false").length < 2) return;
-  return { callee: call[1], flags: JSON.stringify([first, args.slice(first)]) };
+  const positions = args.flatMap((a, i) => (a === "true" || a === "false" ? [i + 1] : []));
+  if (positions.length < 2) return;
+  return { callee: call[1], positions, flags: JSON.stringify([positions[0] - 1, args.slice(positions[0] - 1)]) };
 }
 
 export function unchangedFlagLines(before: string[], after: string[]): number[] {
@@ -41,4 +41,20 @@ export function hasNamedBooleanPair(code: string): boolean {
     if (names.has(m[1])) return true;
   }
   return false;
+}
+
+export type AssignedFlagCall = { name: string; positions: number[]; snippetLine: number };
+
+export function assignedFlagCall(code: string, unchangedLines?: number[]): AssignedFlagCall | undefined {
+  const lines = code.split("\n");
+  for (const [i, line] of lines.entries()) {
+    // Added hunks can omit delimiters. Once a multiline literal or comment
+    // could be in scope, keep the ordinary file-level question.
+    if (line.includes("`") || line.includes("/*") || line.includes("*/") || line.endsWith("\\")) return;
+    if (!/^\s*(?:const|let)\s+[\w$]+\s*=/.test(line) || unchangedLines?.includes(i)) continue;
+    const call = literalCall(line);
+    if (!call) continue;
+    const name = call.callee.split(".").pop();
+    if (name && name.length <= 64) return { name, positions: call.positions, snippetLine: i + 1 };
+  }
 }

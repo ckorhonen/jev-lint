@@ -251,6 +251,24 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:12.5px}
     <p>The old gate asked about boolean traps on 74 files and raised zero warnings. The new gate skipped the question on all 183 files. The grader labeled zero boolean traps, so sensitivity to fresh positive cases remains unknown. Both versions produced 140 true positives, 29 false positives and 42 misses across all rules and both rounds. Observed p95 rose 3.5 ms. Its paired 95% bootstrap interval ranged from 49 ms faster to 128 ms slower.</p>
   </section>
 
+  <section class="entry" id="boolean-trap-19135-transport-20261128">
+    <p class="eyebrow">28 Nov 2026 · TypeSafe HTTP/2 transport</p>
+    <h2>Reducing upload size for the #19135 fix</h2>
+    <p>In three traced rounds, the six longest candidate reviews spent 249–467 ms between dispatch and the last file's response headers. Three were cold starts. The trace combines upload, network and provider time. Compressing 63 of 94 request bodies reduced the JSON sent per cohort from 1,085,886 to 437,859 bytes, preserving the full questions and source.</p>
+    <div class="table"><table><thead><tr><th>Eight paired rounds per batch</th><th>Shipped p50 / p95</th><th>Candidate p50 / p95</th><th>Shipped recall</th><th>Candidate recall</th></tr></thead><tbody>
+    <tr><th>First batch</th><td>130 / 369 ms</td><td>121 / 244 ms</td><td>90%</td><td>98.75%</td></tr>
+    <tr><th>Confirmation</th><td>124 / 243 ms</td><td>116 / 229 ms</td><td>90%</td><td>98.75%</td></tr></tbody></table></div>
+    <p>Each arm completed all 320 reviews with 100% precision on the audited files. The candidate caught #19135 in 16/16 reviews, versus 0/16 for the shipped worker. Its two misses were both #19225. Candidate cost was $0.00062462 per review versus $0.00062477 shipped, calculated from returned tokens.</p>
+    <p>Across both batches p95 fell by 92 ms (95% paired PR-cluster interval, 33–125 ms faster). In four further rounds with identical questions, turning on compression changed p95 from 289 to 232 ms; that smaller comparison included zero in its interval. Both variants caught #19135 in all four rounds at identical token cost.</p>
+  </section>
+
+  <section class="entry" id="boolean-trap-19135-20261128">
+    <p class="eyebrow">28 Nov 2026 · Boolean-trap challenge</p>
+    <h2>Why Babylon.js #19135 slipped through</h2>
+    <p>The gate asked about boolean flags on a 322-line edit. TypeSafe scored the full edit 0.10. Naming the method and flag positions raised the score to 0.90 with the entire edit still in view. The candidate caught #19135 in all 16 rounds. The shipped worker missed it in every round.</p>
+    <p>Across two eight-round comparisons on the same 20 PRs, both arms completed all 320 reviews with zero false positives on the audited files. Candidate recall reached 98.75% and 100%, versus 90% and 87.5%. Cost per review fell from $0.00062477 to $0.00062462. Candidate p95 moved from 334 to 323 ms in the first comparison and from 238 to 280 ms in confirmation. The latency acceptance condition remains open.</p>
+  </section>
+
   <section class="entry" id="boolean-trap-tail-20261128">
     <p class="eyebrow">28 Nov 2026 · Tracing queued TypeSafe reviews</p>
     <h2>Sharing one connection across a PR's file checks</h2>

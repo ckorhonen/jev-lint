@@ -36,12 +36,15 @@ test("independent review streams share a connection, preserve response status, a
   });
   server.on("stream", (stream, headers) => {
     expect(headers[":path"]).toBe("/v1/systemone");
-    let text = "";
+    const chunks: Buffer[] = [];
     stream.on("data", (chunk) => {
-      text += chunk;
+      chunks.push(Buffer.from(chunk));
     });
     stream.on("error", () => {});
     stream.on("end", () => {
+      const body = Buffer.concat(chunks);
+      const text = headers["content-encoding"] === "gzip" ? Buffer.from(Bun.gunzipSync(body)).toString() : body.toString();
+      expect(headers["content-encoding"]).toBe(text.length >= 4096 ? "gzip" : undefined);
       if (text === "hang") {
         started();
         return;
@@ -75,6 +78,8 @@ test("independent review streams share a connection, preserve response status, a
     await hanging;
     const ok = await post(url, opts("original JSON payload"));
     expect(await ok.text()).toBe("original JSON payload");
+    const large = JSON.stringify({ code: "const π = 1;\n".repeat(600) });
+    expect(await (await post(url, opts(large))).text()).toBe(large);
     ctrl.abort();
     await expect(pending).rejects.toThrow();
     const busy = await post(url, opts("busy"));
