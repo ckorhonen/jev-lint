@@ -87,6 +87,7 @@ def inputs(row):
         )
     )
     result = {}
+    patches = {}
     for file in data["files"]:
         if not file["filename"].endswith((".ts", ".tsx")) or not file["additions"]:
             continue
@@ -97,11 +98,12 @@ def inputs(row):
         ]
         if len(added) != file["additions"]:
             raise ValueError("Incomplete GitHub patch")
+        patches[file["filename"]] = file["patch"]
         result[file["filename"]] = "\n".join(added)
     digest = hashlib.sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
     if digest != row["inputSha256"]:
         raise ValueError("Pinned input digest mismatch")
-    return result
+    return patches
 
 
 def run(args, manifest):
@@ -185,10 +187,7 @@ def run(args, manifest):
                         / f"event-{row['repo'].split('/')[-1]}-{row['pr']}-{batch}.jsonl"
                     )
                     patch = "\n".join(
-                        "*** Update File: "
-                        + f
-                        + "\n"
-                        + "\n".join("+" + line for line in c.split("\n"))
+                        "*** Update File: " + f + "\n" + c
                         for f, c in files[batch : batch + batch_size]
                     )
                     event = {

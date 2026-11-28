@@ -3,9 +3,10 @@
 import { read } from "node:fs";
 import { createInterface } from "node:readline";
 import { Readable } from "node:stream";
-import { MAX_FILES, runChecks } from "./checks";
+import { MAX_REVIEW_BATCH, runChecks } from "./checks";
 import { extractChanges } from "./extract";
 import { clearRepoCache } from "./repoRules";
+import { createReviewPost } from "./reviewTransport";
 import { clearGateCache } from "./ruleGate";
 import { isInsideRepo } from "./scope";
 
@@ -21,6 +22,7 @@ async function* stdinChunks() {
   }
 }
 const input = createInterface({ input: Readable.from(stdinChunks()), crlfDelay: Infinity });
+const reviewPost = createReviewPost();
 const tiers = new Set((process.env.JEV_LINT_TIERS ?? "high,medium").split(","));
 const timeoutMs = Number(process.env.JEV_LINT_TIMEOUT_MS ?? 8000);
 async function review(raw: string) {
@@ -32,9 +34,9 @@ async function review(raw: string) {
   clearGateCache();
   const results = [];
   const errors: string[] = [];
-  const batchSize = 2 * MAX_FILES;
+  const batchSize = MAX_REVIEW_BATCH;
   for (let i = 0; i < changes.length; i += batchSize) {
-    const settled = await runChecks(changes.slice(i, i + batchSize), { cwd, timeoutMs });
+    const settled = await runChecks(changes.slice(i, i + batchSize), { cwd, timeoutMs, reviewBatch: true, postReview: reviewPost });
     for (const outcome of settled) {
       if (!outcome.ok) {
         errors.push(/timeout|deadline/i.test(outcome.error) ? "timeout" : "check_failed");

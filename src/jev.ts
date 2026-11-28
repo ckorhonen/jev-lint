@@ -61,7 +61,14 @@ export function apiKey(): string | undefined {
 }
 
 export type JudgeProvider = "typesafe" | "cloudflare" | "openai";
-export type JudgeOptions = { model?: string; timeoutMs?: number; retries?: number; baseUrl?: string; provider?: JudgeProvider };
+export type JudgeOptions = {
+  postReview?: ReturnType<typeof import("./reviewTransport").createReviewPost>;
+  model?: string;
+  timeoutMs?: number;
+  retries?: number;
+  baseUrl?: string;
+  provider?: JudgeProvider;
+};
 
 export function judgeProvider(): JudgeProvider {
   const provider = process.env.JEV_LINT_PROVIDER ?? "typesafe";
@@ -184,9 +191,13 @@ export async function askNouls(state: unknown, questions: Record<string, NoulQue
 
   for (let attempt = 0; ; attempt++) {
     const outcome = await withRequestDeadline(opts.timeoutMs ?? 10_000, "TypeSafe deadline exceeded", async (signal) => {
-      const res = await fetch(`${baseUrl}/v1/systemone`, {
+      const post = opts.postReview ?? fetch;
+      const res = await post(`${baseUrl}/v1/systemone`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        headers: {
+          Authorization: `Bearer ${key}`,
+          "Content-Type": "application/json",
+        },
         body,
         signal,
       });

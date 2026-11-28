@@ -193,6 +193,8 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:12.5px}
 
   <section id="answer">
     <h2>Current answer</h2>
+    <p><a href="#boolean-trap-fresh-20261128">Fresh PR comparison</a> found equal full-pack precision and recall, with 1.4% lower review cost.</p>
+    <p><a href="#boolean-trap-20261128">Boolean-trap review</a> removed three noisy warnings in two paired runs and retained the actionable warning.</p>
     <p><a href="#typesafe-stream-20261128">Queued TypeSafe PR reviews</a> completed 184/184 reviews with 304 ms pooled p95.</p>
     <div class="verdict">
       <p class="eyebrow">Recommendation as of Entry 11</p>
@@ -237,6 +239,61 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:12.5px}
     <h3>Speed</h3>
     <p class="note">Median seconds per check on the held-out edits. Jev also costs less ($0.76 vs $2.41 per 10,000 single-pack checks for Luna), but at these prices cost is not the deciding factor; the extra second or more per edit is.</p>
     <figure><svg viewBox="0 0 680 210" role="img" aria-label="Median seconds per check" class="chart"><line x1="44" x2="670" y1="164.0" y2="164.0" class="grid"/><text x="38" y="168.0" class="tick" text-anchor="end">0.00s</text><line x1="44" x2="670" y1="128.0" y2="128.0" class="grid"/><text x="38" y="132.0" class="tick" text-anchor="end">0.50s</text><line x1="44" x2="670" y1="92.0" y2="92.0" class="grid"/><text x="38" y="96.0" class="tick" text-anchor="end">1.00s</text><line x1="44" x2="670" y1="56.0" y2="56.0" class="grid"/><text x="38" y="60.0" class="tick" text-anchor="end">1.50s</text><line x1="44" x2="670" y1="20.0" y2="20.0" class="grid"/><text x="38" y="24.0" class="tick" text-anchor="end">2.00s</text><rect x="62.0" y="143.8" width="167.7" height="20.2" class="s1"><title>Median time per check · Jev: 0.28s</title></rect><text x="145.8" y="138.8" class="val" text-anchor="middle">0.28s</text><text x="148.3" y="192" class="glabel" text-anchor="middle">Jev</text><rect x="270.7" y="52.0" width="167.7" height="112.0" class="s1"><title>Median time per check · GPT-6-Luna (low): 1.56s</title></rect><text x="354.5" y="47.0" class="val" text-anchor="middle">1.56s</text><text x="357.0" y="192" class="glabel" text-anchor="middle">GPT-6-Luna (low)</text><rect x="479.3" y="87.4" width="167.7" height="76.6" class="s1"><title>Median time per check · GPT-5.4-mini (round 1): 1.06s</title></rect><text x="563.2" y="82.4" class="val" text-anchor="middle">1.06s</text><text x="565.7" y="192" class="glabel" text-anchor="middle">GPT-5.4-mini (round 1)</text></svg><div class="legend"><span class="key"><i class="sw s1"></i>Median time per check</span></div></figure>
+  </section>
+
+  <section class="entry" id="boolean-trap-fresh-20261128">
+    <p class="eyebrow">28 Nov 2026 · Fresh public PR cohort</p>
+    <h2>The narrower gate saved tokens on 46 fresh PRs</h2>
+    <p>We froze 183 changed TypeScript files from Ky, Got, Zod and TanStack Query before comparing the two rule versions. Each PR ran twice per version in alternating arm order. A separate grader labeled every file without seeing predictions. The original 46 PRs and their input hashes were excluded.</p>
+    <div class="table"><table><thead><tr><th>46 PRs × 2 runs</th><th>Precision</th><th>Recall</th><th>p50</th><th>p95</th><th>Completed</th><th>USD/review</th></tr></thead><tbody>
+    <tr><th>Previous gate</th><td>82.8%</td><td>76.9%</td><td>126 ms</td><td>257 ms</td><td>92/92</td><td>$0.0004733</td></tr>
+    <tr><th>Narrower gate</th><td>82.8%</td><td>76.9%</td><td>115 ms</td><td>260 ms</td><td>92/92</td><td>$0.0004667</td></tr></tbody></table></div>
+    <p>The old gate asked about boolean traps on 74 files and raised zero warnings. The new gate skipped the question on all 183 files. The grader labeled zero boolean traps, so sensitivity to fresh positive cases remains unknown. Both versions produced 140 true positives, 29 false positives and 42 misses across all rules and both rounds. Observed p95 rose 3.5 ms. Its paired 95% bootstrap interval ranged from 49 ms faster to 128 ms slower.</p>
+  </section>
+
+  <section class="entry" id="boolean-trap-tail-20261128">
+    <p class="eyebrow">28 Nov 2026 · Tracing queued TypeSafe reviews</p>
+    <h2>Sharing one connection across a PR's file checks</h2>
+    <p>In the first trace, a ninth file waited 55–113 ms for a request slot. In smaller reviews, the longest wait was typically between provider dispatch and response headers. The candidate admits up to 16 files per hosted review batch and multiplexes their unchanged JSON requests over a shared HTTP/2 session. Edit hooks still use their original transport and concurrency.</p>
+    <div class="table"><table><thead><tr><th>Paired comparison</th><th>p95</th><th>Precision</th><th>Recall</th><th>Completed</th><th>USD/review</th></tr></thead><tbody>
+    <tr><th>Diff-aware gate</th><td>335 ms</td><td>100.0%</td><td>90.00%</td><td>160/160</td><td>$0.0006248</td></tr>
+    <tr><th>HTTP/2 worker</th><td>239 ms</td><td>100.0%</td><td>90.00%</td><td>160/160</td><td>$0.0006248</td></tr>
+    <tr><th>Earlier shipped gate</th><td>345 ms</td><td>88.7%</td><td>78.75%</td><td>160/160</td><td>$0.0006248</td></tr>
+    <tr><th>HTTP/2 worker</th><td>246 ms</td><td>100.0%</td><td>90.00%</td><td>160/160</td><td>$0.0006248</td></tr>
+    </tbody></table></div>
+    <p>Each pair covers eight counterbalanced rounds on the same 20 pinned challenge PRs. Quality scores the audited file in each PR. Timing and cost cover all changed TypeScript files. Both arms used the same token-only recorder. The receipt includes per-PR results, percentiles, bootstrap intervals and exploratory trials.</p>
+  </section>
+
+  <section class="entry" id="boolean-trap-diff-20261128">
+    <p class="eyebrow">28 Nov 2026 · Diff-aware boolean-trap gate</p>
+    <h2>Distinguishing an added flag from a carried-over call</h2>
+    <p>On all four challenge replays, the revised gate caught the third switch added to Babylon.js #19205 and suppressed the unchanged constructor flags in #19229. On both original-cohort replays it retained #14 and stayed quiet on #2, #3 and #5. Removed code is used locally to compare flag lists. The provider still sees only additions.</p>
+    <div class="table"><table><thead><tr><th>Shipped → revised</th><th>Precision</th><th>Recall</th><th>p95</th><th>USD/review</th><th>Completed</th></tr></thead><tbody>
+    <tr><th>Challenge</th><td>88.9% → 100.0%</td><td>80.0% → 87.5%</td><td>302 ms → 314 ms</td><td>$0.0006248 → $0.0006248</td><td>80/80 → 80/80</td></tr>
+    <tr><th>Original</th><td>55.9% → 55.4%</td><td>59.6% → 59.6%</td><td>261 ms → 255 ms</td><td>$0.0004487 → $0.0004487</td><td>92/92 → 92/92</td></tr>
+    <tr><th>Fresh</th><td>82.9% → 82.5%</td><td>77.5% → 77.5%</td><td>276 ms → 246 ms</td><td>$0.0004667 → $0.0004667</td><td>92/92 → 92/92</td></tr>
+    </tbody></table></div>
+    <p>The challenge scores one audited file per PR on the boolean-trap rule. The two 46-PR cohorts use frozen model labels across all rules. All files count toward elapsed time and cost. Both workers received the same pinned full diffs in alternating order. Costs are calculated from returned input tokens. The two targeted challenge PRs informed the fix.</p>
+  </section>
+
+  <section class="entry" id="boolean-trap-challenge-20261128">
+    <p class="eyebrow">28 Nov 2026 · Audited boolean-trap challenge</p>
+    <h2>A third positional switch went undetected</h2>
+    <p>We labeled one file in each of 20 previously unused merged PRs before scoring: 10 confirmed traps and 10 hard negatives. Both TypeSafe workers reviewed all 94 changed TS/TSX files in four paired rounds; quality scores cover only the audited files. Nine of the 10 positives came from Babylon.js.</p>
+    <div class="table"><table><thead><tr><th>20 PRs × 4 rounds</th><th>Precision</th><th>Recall</th><th>False alarms</th><th>p95</th><th>Completed</th><th>USD/review</th></tr></thead><tbody>
+    <tr><th>Previous gate</th><td>89.5%</td><td>85%</td><td>4/40</td><td>275 ms</td><td>80/80</td><td>$0.0006329</td></tr>
+    <tr><th>Narrower gate</th><td>88.9%</td><td>80%</td><td>4/40</td><td>299 ms</td><td>80/80</td><td>$0.0006248</td></tr></tbody></table></div>
+    <p>In Babylon.js #19205, the narrower gate skipped a new third flag named invertY. The previous gate caught it four times. In #19229, both versions flagged a constructor call whose flags were unchanged from the removed line. In #19135, both missed a new call with two literal flags. Pooled p95 rose 23 ms; its paired PR-bootstrap interval runs from 42 ms faster to 93 ms slower. Cost uses provider-reported input tokens. The 50/50 challenge mix measures these cases, not prevalence in typical PRs.</p>
+  </section>
+
+  <section class="entry" id="boolean-trap-20261128">
+    <p class="eyebrow">28 Nov 2026 · TypeScript practices</p>
+    <h2>Three fewer boolean-trap warnings</h2>
+    <p>In both paired runs, the narrower gate dropped the single-flag wrappers in PRs #2 and #3 and the moved calls in #5. It kept the warning in #14, where the caller passed a literal false to reach a trailing argument.</p>
+    <div class="table"><table><thead><tr><th>46 PRs × 2 runs</th><th>Precision</th><th>Recall</th><th>p50</th><th>p95</th><th>Completed</th><th>USD/review</th></tr></thead><tbody>
+    <tr><th>Shipped gate</th><td>51.7%</td><td>57.7%</td><td>125 ms</td><td>328 ms</td><td>92/92</td><td>$0.000455</td></tr>
+    <tr><th>Narrower gate</th><td>54.1%</td><td>57.7%</td><td>131 ms</td><td>316 ms</td><td>92/92</td><td>$0.000449</td></tr></tbody></table></div>
+    <p>Each public PR was replayed through both TypeSafe review workers in alternating order. Input hashes, frozen file/rule labels, model alias, question, packs and thresholds were identical. Costs use reported input tokens at $0.042 per million. Individual run p95s were 330 and 288 ms for the shipped gate, and 297 and 316 ms for the narrower gate. The tail comparison changed direction between runs. The four audited PRs informed the gate, so this measures a regression on known examples.</p>
   </section>
 
   <section class="entry" id="typesafe-stream-20261128">

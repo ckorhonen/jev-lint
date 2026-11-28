@@ -1,3 +1,4 @@
+import { hasNamedBooleanPair } from "./booleanTrapGate";
 import type { Rule } from "./lint";
 
 // Keyed by the patterns themselves, not the rule id: two repos can reuse an id with
@@ -24,10 +25,19 @@ function gatePatterns(when: string[]): RegExp[] {
   return patterns;
 }
 
-export function ruleApplies(rule: Rule, code: string): boolean {
+export function ruleApplies(rule: Rule, code: string, unchangedLines?: number[]): boolean {
   if (!rule.when?.length) return true;
+  if (rule.gateKind === "positional-booleans" && unchangedLines?.length) {
+    const excluded = new Set(unchangedLines);
+    code = code
+      .split("\n")
+      .map((line, i) => (excluded.has(i) ? "" : line))
+      .join("\n");
+  }
   const patterns = gatePatterns(rule.when);
-  return patterns.length === 0 || patterns.some((re) => re.test(code));
+  return (
+    patterns.length === 0 || patterns.some((re) => re.test(code)) || (rule.gateKind === "positional-booleans" && hasNamedBooleanPair(code))
+  );
 }
 
 // Character offset of the earliest match of any `when` pattern, or undefined when there is

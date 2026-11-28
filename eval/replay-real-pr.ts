@@ -20,11 +20,8 @@ const sections = files.flatMap((file) => {
   const patch = git(["diff", "--no-ext-diff", "--unified=0", base, head, "--", file]);
   const firstHunk = patch.indexOf("\n@@");
   if (firstHunk < 0) return [];
-  const lines = patch
-    .slice(firstHunk)
-    .split("\n")
-    .filter((line) => line.startsWith("+"));
-  return lines.length ? [`*** Update File: ${file}\n${lines.join("\n")}`] : [];
+  const hunks = patch.slice(firstHunk + 1);
+  return /^\+/m.test(hunks) ? [`*** Update File: ${file}\n${hunks}`] : [];
 });
 if (!sections.length || sections.length > 16 || sections.join("\n").length > 120000) throw Error("Unexpected corpus size");
 const dir = mkdtempSync(join(tmpdir(), "jev-pr-replay-"));

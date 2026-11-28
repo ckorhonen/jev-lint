@@ -4,6 +4,7 @@ import type { ChangedFile } from "./extract";
 import { askNouls, type JudgeProvider, type NoulQuestion } from "./jev";
 import { findRepoConfig } from "./repoRules";
 import { ruleApplies } from "./ruleGate";
+import { type WarningEvidence, warningEvidence } from "./warningEvidence";
 
 export { formatFeedback } from "./feedback";
 export { clearGateCache, firstGateMatch, ruleApplies } from "./ruleGate";
@@ -22,6 +23,7 @@ export type Rule = {
   false: string;
   fix: string;
   when?: string[];
+  gateKind?: "positional-booleans";
   paths?: string[];
   // Glob patterns (matched against the file's full path) where the rule is never asked,
   // e.g. test files for a rule that only makes sense in production code.
@@ -37,7 +39,7 @@ export type RuleThresholds = { high?: number; medium?: number | null | Record<st
 export type RuleSet = { language: string; extensions: string[]; filenames?: string[]; rules: Rule[] };
 export type Tier = "high" | "medium";
 // `when` is carried so the findings log can point at the lines that most plausibly triggered it.
-export type Finding = { ruleId: string; probability: number; tier: Tier; fix: string; when?: string[] };
+export type Finding = { ruleId: string; probability: number; tier: Tier; fix: string; evidence?: WarningEvidence; when?: string[] };
 
 // Built-in packs live in rules/<language>.json ("hygiene") and rules/<language>.<pack>.json.
 // "hygiene": small code-hygiene rules. "practices": opinionated framework and language best
@@ -138,8 +140,8 @@ export function rulePathsMatch(rule: Rule, relPath: string): boolean {
   return !rule.paths?.length || rule.paths.some((glob) => matchesGlob(glob, relPath));
 }
 
-export function gateRules(ruleSet: RuleSet, code: string): RuleSet {
-  return { ...ruleSet, rules: ruleSet.rules.filter((r) => ruleApplies(r, code)) };
+export function gateRules(ruleSet: RuleSet, code: string, unchangedLines?: number[]): RuleSet {
+  return { ...ruleSet, rules: ruleSet.rules.filter((rule) => ruleApplies(rule, code, unchangedLines)) };
 }
 
 export function buildQuestions(ruleSet: RuleSet): Record<string, NoulQuestion> {
@@ -180,6 +182,7 @@ export async function lintChange(
   opts: {
     timeoutMs?: number;
     retries?: number;
+    postReview?: ReturnType<typeof import("./reviewTransport").createReviewPost>;
     thresholds?: typeof THRESHOLDS;
     packs?: Pack[];
     cwd?: string;
@@ -196,7 +199,7 @@ export async function lintChange(
   if (!ruleSet || !change.addedCode.trim() || change.addedCode.length > MAX_ADDED_CHARS) return undefined;
 
   const gate = opts.gate ?? process.env.JEV_LINT_GATE !== "off";
-  const asked = gate ? gateRules(ruleSet, change.addedCode) : ruleSet;
+  const asked = gate ? gateRules(ruleSet, change.addedCode, change.unchangedFlagLines) : ruleSet;
   const state = { language: ruleSet.language, file_path: change.filePath, added_code: change.addedCode };
   // Question ids are response keys rather than model input, so use compact aliases on
   // the wire and map them back here. Long rule ids otherwise repeat in both directions.
@@ -213,6 +216,15 @@ export async function lintChange(
     : { answers: {}, usage: { input_tokens: 0, output_tokens: 0 }, requestBytes: 0, responseBytes: 0, model: "gated" };
   const latencyMs = performance.now() - started;
 
+  if (
+    opts.onlyRules &&
+    asked.rules.some(({ id }) => {
+      const p = response.answers[id]?.noul;
+      return !Number.isFinite(p) || p < 0 || p > 1;
+    })
+  )
+    throw new Error("Invalid or missing whole-file recheck score");
+
   const probabilities: Record<string, number> = {};
   const findings: Finding[] = [];
   for (const rule of ruleSet.rules) {
@@ -220,7 +232,15 @@ export async function lintChange(
     const probability = (alias ? (response.answers as Record<string, { noul: number }>)[alias]?.noul : undefined) ?? 0;
     probabilities[rule.id] = probability;
     const tier = tierFor(probability, opts.thresholds, rule.thresholds, response.model);
-    if (tier) findings.push({ ruleId: rule.id, probability, tier, fix: rule.fix, ...(rule.when ? { when: rule.when } : {}) });
+    if (tier)
+      findings.push({
+        ruleId: rule.id,
+        probability,
+        tier,
+        fix: rule.fix,
+        evidence: warningEvidence(rule, change.addedCode),
+        ...(rule.when ? { when: rule.when } : {}),
+      });
   }
   findings.sort((a, b) => b.probability - a.probability);
 
