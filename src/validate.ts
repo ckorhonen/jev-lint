@@ -7,7 +7,7 @@
 // Exit code 1 when any rule fails the bar, so it can gate CI or an agent loop.
 
 import { existsSync, readFileSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { askNouls } from "./jev";
 import { assignedCallFor, buildQuestions, type RuleSet, ruleApplies, rulePathsMatch, ruleSetMatches } from "./lint";
