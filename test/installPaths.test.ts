@@ -90,7 +90,7 @@ test("first-time --apply --skills links every documented user skill directory", 
   const home = join(root, "fresh-home");
   mkdirSync(home);
   const run = spawnSync(process.execPath, [installer, "--apply", "--skills"], {
-    env: { PATH: process.env.PATH, HOME: home, TYPESAFE_API_KEY: "dummy" },
+    env: { PATH: process.env.PATH, HOME: home },
     encoding: "utf8",
   });
   expect(run.status).toBe(0);
