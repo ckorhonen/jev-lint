@@ -528,8 +528,15 @@ function linkSkills(apply: boolean, root = REPO, targets: { claude?: boolean; co
   if (targets.codex) candidates.push(join(homedir(), ".codex/skills"));
   for (const dir of candidates) {
     const dirExists = existsSync(dir);
-    if (lstatSync(dirname(dir), { throwIfNoEntry: false })?.isSymbolicLink() || lstatSync(dir, { throwIfNoEntry: false })?.isSymbolicLink())
-      throw new Error(`${dir} is a symlink; review its target before linking skills`);
+    // Skill locations are independent conveniences: never write through a symlinked config path,
+    // but do not let one unsafe location block the others.
+    if (
+      lstatSync(dirname(dir), { throwIfNoEntry: false })?.isSymbolicLink() ||
+      lstatSync(dir, { throwIfNoEntry: false })?.isSymbolicLink()
+    ) {
+      out.push(`${dir}: skipped (symlinked install path; review its target before linking skills)`);
+      continue;
+    }
     if (!dirExists && apply) mkdirSync(dir, { recursive: true });
     for (const name of readdirSync(listFrom)) {
       const target = join(dir, name);

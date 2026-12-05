@@ -101,6 +101,25 @@ test("first-time --apply --skills links every documented user skill directory", 
   }
 });
 
+test("a symlinked shared skills parent skips only that location with a warning", () => {
+  const home = join(root, "shared-symlink-home");
+  const outside = join(root, "outside-agents");
+  mkdirSync(home);
+  mkdirSync(outside);
+  symlinkSync(outside, join(home, ".agents"));
+  const run = spawnSync(process.execPath, [installer, "--apply", "--skills"], {
+    env: { PATH: process.env.PATH, HOME: home },
+    encoding: "utf8",
+  });
+  expect(run.status).toBe(0);
+  expect(run.stdout).toContain(
+    `${join(home, ".agents/skills")}: skipped (symlinked install path; review its target before linking skills)`,
+  );
+  expect(existsSync(join(outside, "skills"))).toBe(false);
+  expect(lstatSync(join(home, ".claude/skills/jev-lint-setup")).isSymbolicLink()).toBe(true);
+  expect(lstatSync(join(home, ".codex/skills/jev-lint-setup")).isSymbolicLink()).toBe(true);
+});
+
 test("Codex missing-config instructions print pasteable TOML lines", () => {
   const home = join(root, "codex-home");
   mkdirSync(home);
