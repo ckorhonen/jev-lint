@@ -97,7 +97,7 @@ test("first-time --apply --skills links every documented user skill directory", 
   const skills = readdirSync(join(import.meta.dir, "../.agents/skills"));
   for (const dir of [".agents/skills", ".claude/skills", ".codex/skills"]) {
     for (const skill of skills) expect(lstatSync(join(home, dir, skill)).isSymbolicLink()).toBe(true);
-    expect(run.stdout).toContain(`${dir}/jev-lint-setup: linked`);
+    expect(run.stdout).toContain(`${join(home, dir, "jev-lint-setup")}: linked`);
   }
 });
 
