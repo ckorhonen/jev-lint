@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import {
   copyFileSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -83,6 +84,40 @@ afterEach(() => {
   process.chdir(cwd);
   process.env = env;
   rmSync(root, { recursive: true, force: true });
+});
+
+test("first-time --apply --skills links every documented user skill directory", () => {
+  const home = join(root, "fresh-home");
+  mkdirSync(home);
+  const run = spawnSync(process.execPath, [installer, "--apply", "--skills"], {
+    env: { PATH: process.env.PATH, HOME: home },
+    encoding: "utf8",
+  });
+  expect(run.status).toBe(0);
+  const skills = readdirSync(join(import.meta.dir, "../.agents/skills"));
+  for (const dir of [".agents/skills", ".claude/skills", ".codex/skills"]) {
+    for (const skill of skills) expect(lstatSync(join(home, dir, skill)).isSymbolicLink()).toBe(true);
+    expect(run.stdout).toContain(`${join(home, dir, "jev-lint-setup")}: linked`);
+  }
+});
+
+test("a symlinked shared skills parent skips only that location with a warning", () => {
+  const home = join(root, "shared-symlink-home");
+  const outside = join(root, "outside-agents");
+  mkdirSync(home);
+  mkdirSync(outside);
+  symlinkSync(outside, join(home, ".agents"));
+  const run = spawnSync(process.execPath, [installer, "--apply", "--skills"], {
+    env: { PATH: process.env.PATH, HOME: home },
+    encoding: "utf8",
+  });
+  expect(run.status).toBe(0);
+  expect(run.stdout).toContain(
+    `${join(home, ".agents/skills")}: skipped (symlinked install path; review its target before linking skills)`,
+  );
+  expect(existsSync(join(outside, "skills"))).toBe(false);
+  expect(lstatSync(join(home, ".claude/skills/jev-lint-setup")).isSymbolicLink()).toBe(true);
+  expect(lstatSync(join(home, ".codex/skills/jev-lint-setup")).isSymbolicLink()).toBe(true);
 });
 
 test("Codex missing-config instructions print pasteable TOML lines", () => {
