@@ -1,0 +1,6252 @@
+{
+  "cohort": [
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "inputSha256": "ddf7e05d69d9917996ca05635f62c277c9cf1c2bddb1b6fb7e20592ee8cd766b",
+      "base": "44afd643851c7a1249bf1ee3d14ea9503c541a06",
+      "head": "afc68b4e03d7f380dd982358fc72312a0bb08555",
+      "focus": {
+        "file": "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+        "line": 1903,
+        "label": 1,
+        "reason": "The new depth texture call supplies two unnamed false flags."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/Native/nativeInterfaces.ts",
+        "packages/dev/core/src/Engines/Native/nativeRenderTargetWrapper.ts",
+        "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+        "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "inputSha256": "11175031a3e48d832454f67cba859d76f922f35fc7a6ef63a965be159870758a",
+      "base": "8ec6bdf6de54863df24fc6247c6f34d18c9e86cc",
+      "head": "c7f435d7a3cc0b229900991566838bc69fb89fce",
+      "focus": {
+        "file": "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+        "line": 2207,
+        "label": 1,
+        "reason": "The new texture call has two positional false flags."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/nullEngine.pure.ts",
+        "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+        "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+        "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+        "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "inputSha256": "cdb37135acefaed8ecc9e462921937ed483ed3a0025bac0a24f8fe172f91f5b3",
+      "base": "d87d0ca6cf50c6608ec96653ff15418dfeaaae47",
+      "head": "f5d812571a2a056c8e2ec6fb1c23d9b885eff9d3",
+      "focus": {
+        "file": "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+        "line": 42,
+        "label": 1,
+        "reason": "The new update call supplies two distinct unnamed switches."
+      },
+      "files": [
+        "packages/dev/core/src/Materials/Textures/dynamicTexture.pure.ts",
+        "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "inputSha256": "99de3fe5cae28195682e8f3492f78a74a9b93660b90841d6f91f8d95ea65b601",
+      "base": "a39ec0fe92b0cdca30a1cb501581b9d2805b5115",
+      "head": "370dab955cc4faddf25c4587ceb30dd3fce53f23",
+      "focus": {
+        "file": "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+        "line": 842,
+        "label": 1,
+        "reason": "The new method exposes two positional switches controlling depth and stencil clearing."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/WebGPU/webgpuSnapshotRendering.ts",
+        "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+        "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+        "packages/dev/core/src/Rendering/objectRenderer.ts",
+        "packages/dev/core/src/Rendering/renderingManager.ts",
+        "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+        "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "inputSha256": "71e7e3726f33d73169ef899f5a8633236269be40630ee3bd986f44896ee7df0d",
+      "base": "6226e393cef4295d8509b8a83e82572b2af4c9c9",
+      "head": "3e9f7d94a4738089ecdc54c1e8b1a40685766161",
+      "focus": {
+        "file": "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+        "line": 2214,
+        "label": 1,
+        "reason": "The patch adds the inversion flag after the premultiplication and mip-generation switches. The fallback now passes false followed by invertY."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/Native/nativeInterfaces.ts",
+        "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+        "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+        "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "inputSha256": "6cf1388a3895514fc31287ec3c5936c482506c94204841f9f8197de0a6a77c92",
+      "base": "16540b605cd7dfddcf828fd578461877309ca4dd",
+      "head": "2591be982c031af3a56a143aa3a2c7792bb551bb",
+      "focus": {
+        "file": "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+        "line": 164,
+        "label": 1,
+        "reason": "The new clear call puts two literal flags after the color."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/Native/nativeInterfaces.ts",
+        "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+        "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "inputSha256": "c1eda3b70ae48aecffc2e2a32bd21fb45c6aeb8994f491578fad2801ca063887",
+      "base": "087c79263b3709f0eb2c23ea0232345accbf370f",
+      "head": "4457e5f182527af51cc48e632cbef2837e1f95b4",
+      "focus": {
+        "file": "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+        "line": 2478,
+        "label": 1,
+        "reason": "The new texture factory call has adjacent unnamed switches between the format and sampling mode."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+        "packages/dev/core/src/Materials/Textures/rawTexture2DArray.functions.ts",
+        "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+        "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "inputSha256": "8c2984a034f4377def2ed36c5ee58a054daa0e76910f323836e9be840af2ce16",
+      "base": "a39ec0fe92b0cdca30a1cb501581b9d2805b5115",
+      "head": "82148428d07cca347b0eac8de00596a2ed69351a",
+      "focus": {
+        "file": "packages/tools/tests/test/playwright/releaseEffects.webgpu.test.ts",
+        "line": 52,
+        "label": 1,
+        "reason": "The new engine.clear call passes two flags after its color argument."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+        "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+        "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+        "packages/tools/tests/test/playwright/releaseEffects.webgpu.test.ts"
+      ],
+      "detections": {
+        "baseline": 2,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "inputSha256": "8ff8be0f79489a3869d6f85376f7e0628c0b4536ead7a773a44aba555a2b1091",
+      "base": "a39ec0fe92b0cdca30a1cb501581b9d2805b5115",
+      "head": "86f4b3f8e4ad2712eb34084311e5f812adaf31e7",
+      "focus": {
+        "file": "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+        "line": 12,
+        "label": 1,
+        "reason": "The arc factory adds two opaque flags after the step count."
+      },
+      "files": [
+        "packages/dev/core/src/Maths/math.path.ts",
+        "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "inputSha256": "dbab5c19d0f01481176743796c887d8dfc160181f6bfe671db3b3ed1f5000770",
+      "base": "330fad80c186cf2b8326c2cc3642fdef71553d53",
+      "head": "e853aea0b8ed0c2a44e30fd97c2d4dfc315f0530",
+      "focus": {
+        "file": "packages/typescript/src/api/printer.ts",
+        "line": 40,
+        "label": 1,
+        "reason": "The API takes two positional newline-policy flags on the same method."
+      },
+      "files": [
+        "packages/typescript/enums/emitFlags.d.ts",
+        "packages/typescript/src/api/async/api.ts",
+        "packages/typescript/src/api/node/encoder.ts",
+        "packages/typescript/src/api/printer.ts",
+        "packages/typescript/src/api/proto.generated.ts",
+        "packages/typescript/src/api/sync/api.ts",
+        "packages/typescript/test/async/api.test.ts",
+        "packages/typescript/test/sync/api.test.ts",
+        "tools/scripts/tsc/generate-enums.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "inputSha256": "1b5ee22e63d19ca09e997a28496f19c3559c39ffb1e6174bd6431340c31fd173",
+      "base": "d8dae0504540f0ef1f32040b92438a02c83d6913",
+      "head": "c63c3cfcad52241282d5a111261effcd302bdcc0",
+      "focus": {
+        "file": "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+        "line": 313,
+        "label": 0,
+        "reason": "Each repeated constructor call supplies only one flag."
+      },
+      "files": [
+        "packages/dev/core/src/Buffers/buffer.pure.ts",
+        "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+        "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+        "packages/dev/core/test/unit/Meshes/babylon.thinInstanceBufferUpdated.test.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "inputSha256": "3ba2a1d1da269a1c784e3f39017b9f77920e0bf1dba483fa0f45ca12bf0536eb",
+      "base": "594c0bd422bfe1562746ec5e25f0dc3624cd092f",
+      "head": "f7907235132b0886a59d3a08be1d45a95109c0f5",
+      "focus": {
+        "file": "packages/dev/loaders/src/glTF/2.0/Extensions/dynamic.ts",
+        "line": 78,
+        "label": 0,
+        "reason": "Separate extension registrations each take one flag."
+      },
+      "files": [
+        "packages/dev/loaders/src/SPLAT/splatFileLoader.pure.ts",
+        "packages/dev/loaders/src/SPLAT/spz.ts",
+        "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+        "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.ts",
+        "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.types.ts",
+        "packages/dev/loaders/src/glTF/2.0/Extensions/dynamic.ts",
+        "packages/dev/loaders/src/glTF/2.0/Extensions/index.ts",
+        "packages/dev/loaders/src/glTF/2.0/Extensions/pure.ts",
+        "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "inputSha256": "1c42dd193a00557b4b77fd60a66cf5ae7b3f6732746bc016ecb65dbb6b030ada",
+      "base": "2148bdd444ed307ff6a37e438a7c5852b79a8a00",
+      "head": "1283794dec03a53c2035a2537f069125a236cdce",
+      "focus": {
+        "file": "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+        "line": 101,
+        "label": 0,
+        "reason": "The two flags have property names in a returned object. Each dispose call has one flag."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/Native/nativeInterfaces.ts",
+        "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+        "packages/dev/core/src/Materials/Textures/Procedurals/proceduralTexture.pure.ts",
+        "packages/dev/core/src/Materials/Textures/dynamicTexture.pure.ts",
+        "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+        "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+        "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "inputSha256": "223bd79f62921a138d20c0ed830b318f7f64f959a6fe816aebfb8ac94e33272a",
+      "base": "6ea766602c846f001abee6a46bc549637e01b11e",
+      "head": "c86e7d664639bbb5fc485a66251a728352c47555",
+      "focus": {
+        "file": "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+        "line": 19,
+        "label": 0,
+        "reason": "The callback and each invocation have one normalization flag alongside numeric parameters."
+      },
+      "files": [
+        "packages/dev/core/src/Meshes/Compression/dracoDecoder.ts",
+        "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "inputSha256": "ad26c98f4d318c78a11ca7642aa64651efd2b1bb9b1de114ac9f841fe33e6fd7",
+      "base": "4e8960c4db686616d3229a525d1d2402db54fdf5",
+      "head": "c4904663cdbf43ea9bbb6affe764b5eafc7a91e3",
+      "focus": {
+        "file": "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+        "line": 829,
+        "label": 0,
+        "reason": "The removed constructor call has the same flags in the same positions. The change substitutes a data variable and a binding cache."
+      },
+      "files": [
+        "packages/dev/core/src/Engines/WebGPU/webgpuDrawContext.ts",
+        "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+        "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+        "packages/dev/core/src/Meshes/mesh.pure.ts",
+        "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+        "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+        "packages/tools/tests/test/playwright/instancedBufferSnapshot.webgpu.test.ts"
+      ],
+      "detections": {
+        "baseline": 4,
+        "candidate": 4
+      }
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "inputSha256": "e03dc7f431a59e0679bc729176e79981e181b6b585b981adcca708aed945e83b",
+      "base": "20448db177e87e0747592de9fc4afa4ab5c3a6a2",
+      "head": "60d17f38caf3cdb4fbdbe71acc3edbfa9c34b5d0",
+      "focus": {
+        "file": "packages/typescript/test/sync/api.test.ts",
+        "line": 395,
+        "label": 0,
+        "reason": "The booleans in the equality assertion are array elements describing expected results."
+      },
+      "files": [
+        "packages/typescript/src/api/async/api.ts",
+        "packages/typescript/src/api/proto.generated.ts",
+        "packages/typescript/src/api/sync/api.ts",
+        "packages/typescript/test/async/api.test.ts",
+        "packages/typescript/test/sync/api-generators.test.ts",
+        "packages/typescript/test/sync/api.test.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "inputSha256": "4ba4934ababd174f622923cce28424e50ebae90a6e9e7bcb0b83e7e6f5b71ffb",
+      "base": "58fb153dbeedfd93a7f0b26b71dbd351931a9352",
+      "head": "0b7bf2a547bdfacd2fd0b835f2e5ec47ac5efe9c",
+      "focus": {
+        "file": "packages/typescript/test/sync/api.test.ts",
+        "line": 427,
+        "label": 0,
+        "reason": "Compiler options name the switches in objects."
+      },
+      "files": [
+        "packages/typescript/src/api/async/api.ts",
+        "packages/typescript/src/api/proto.generated.ts",
+        "packages/typescript/src/api/sync/api.ts",
+        "packages/typescript/test/async/api.test.ts",
+        "packages/typescript/test/sync/api-generators.test.ts",
+        "packages/typescript/test/sync/api.test.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "angular/angular",
+      "pr": 72002,
+      "inputSha256": "0eaeda1d7dfa8ca576aff16e6c84370ce042192d49a7b53b2e4720e31b511e94",
+      "base": "8be02a66d383b2762d35610d4208b19775894bbc",
+      "head": "eafca833cfb3d8e3d6ed0e3554e9f4394646d026",
+      "focus": {
+        "file": "packages/platform-server/test/full_app_hydration_spec.ts",
+        "line": 6552,
+        "label": 0,
+        "reason": "The booleans occur inside test template strings or in an assignment."
+      },
+      "files": [
+        "packages/core/src/render3/instructions/element_container.ts",
+        "packages/core/src/render3/instructions/template.ts",
+        "packages/platform-server/test/full_app_hydration_spec.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "angular/angular",
+      "pr": 72057,
+      "inputSha256": "75b3bd0e561b07d100a81cebac549ea6094e0b007eab5897e8fc9f0a3189b7d5",
+      "base": "1e6afa4cb84c9194d72d946ba9c22bf740360d9c",
+      "head": "6d9ba0535d26442cb337fc196b94b2844b20ad99",
+      "focus": {
+        "file": "packages/core/src/render3/interfaces/public_definitions.ts",
+        "line": 24,
+        "label": 0,
+        "reason": "The two booleans are named fields of an options type."
+      },
+      "files": [
+        "packages/core/src/render3/interfaces/public_definitions.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "repo": "angular/angular",
+      "pr": 72142,
+      "inputSha256": "903c9df5a9b6ff129fcc61e4f07f04d1ccb26f29611b8bd39b7afc1b0474279e",
+      "base": "d201dd76ef2d7449481025d08320c76b86807aa9",
+      "head": "e0287fbc761ee2bf1c37e58510885e6ce51fc41a",
+      "focus": {
+        "file": "packages/core/test/render3/node_animations_spec.ts",
+        "line": 148,
+        "label": 0,
+        "reason": "Separate expectations each assert one boolean argument."
+      },
+      "files": [
+        "packages/core/src/animation/utils.ts",
+        "packages/core/src/render3/instructions/animation.ts",
+        "packages/core/src/render3/node_animations.ts",
+        "packages/core/test/acceptance/animation_spec.ts",
+        "packages/core/test/render3/node_animations_spec.ts"
+      ],
+      "detections": {
+        "baseline": 0,
+        "candidate": 0
+      }
+    }
+  ],
+  "baseline": "490a83a4f3a7d66b4f844b97c1f30c1982e859f7",
+  "candidate": "5e13d8c903070d2a145e4ac663f1dcdefb8cf53f",
+  "method": "Enriched, manually adjudicated before inference. One file per distinct merged PR. Pinned GitHub base/head and SHA-256 of added TS/TSX inputs. Only the boolean-trap finding in the focal file is scored. All changed TS/TSX files are timed and billed. Four rounds using seed 110 or 111, with reversed arm order for each matched PR order; warm review workers recreated each round. PR wall time includes first worker startup and receipt, excludes GitHub retrieval and labeling. Default built-in packs and thresholds, jev-latest. Nearest-rank percentiles, 4000 paired PR-cluster bootstrap resamples. The cohort and class balance are purposive, not representative of ordinary PR prevalence.",
+  "scores": {
+    "baseline": {
+      "tp": 34,
+      "fp": 4,
+      "fn": 6,
+      "tn": 36,
+      "precision": 0.8947368421052632,
+      "recall": 0.85,
+      "p50Ms": 131.714,
+      "p95Ms": 275.482,
+      "meanUsd": 0.0006329106000000001,
+      "complete": 80,
+      "n": 80
+    },
+    "candidate": {
+      "tp": 32,
+      "fp": 4,
+      "fn": 8,
+      "tn": 36,
+      "precision": 0.8888888888888888,
+      "recall": 0.8,
+      "p50Ms": 138.476,
+      "p95Ms": 298.676,
+      "meanUsd": 0.0006247626,
+      "complete": 80,
+      "n": 80
+    }
+  },
+  "rounds": [
+    {
+      "baseline": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 1,
+        "tn": 9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "p50Ms": 143.669,
+        "p95Ms": 286.432,
+        "meanUsd": 0.0006329106000000001,
+        "complete": 20,
+        "n": 20
+      },
+      "candidate": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 2,
+        "tn": 9,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "p50Ms": 141.407,
+        "p95Ms": 293.136,
+        "meanUsd": 0.0006247626,
+        "complete": 20,
+        "n": 20
+      }
+    },
+    {
+      "baseline": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 2,
+        "tn": 9,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "p50Ms": 156.919,
+        "p95Ms": 280.425,
+        "meanUsd": 0.0006329106000000001,
+        "complete": 20,
+        "n": 20
+      },
+      "candidate": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 2,
+        "tn": 9,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "p50Ms": 129.859,
+        "p95Ms": 273.386,
+        "meanUsd": 0.0006247626,
+        "complete": 20,
+        "n": 20
+      }
+    },
+    {
+      "baseline": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 1,
+        "tn": 9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "p50Ms": 116.791,
+        "p95Ms": 190.766,
+        "meanUsd": 0.0006329106000000001,
+        "complete": 20,
+        "n": 20
+      },
+      "candidate": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 2,
+        "tn": 9,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "p50Ms": 140.176,
+        "p95Ms": 273.446,
+        "meanUsd": 0.0006247626,
+        "complete": 20,
+        "n": 20
+      }
+    },
+    {
+      "baseline": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 2,
+        "tn": 9,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "p50Ms": 125.695,
+        "p95Ms": 269.712,
+        "meanUsd": 0.0006329106000000001,
+        "complete": 20,
+        "n": 20
+      },
+      "candidate": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 2,
+        "tn": 9,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "p50Ms": 137.252,
+        "p95Ms": 339.912,
+        "meanUsd": 0.0006247626,
+        "complete": 20,
+        "n": 20
+      }
+    }
+  ],
+  "pairedDelta95": {
+    "p95Ms": [
+      -42.39900000000003,
+      93.42499999999995
+    ],
+    "meanUsd": [
+      -1.0592400000000051e-05,
+      -5.4999000000001e-06
+    ],
+    "precision": [
+      -0.06060606060606066,
+      0.022222222222222254
+    ],
+    "recall": [
+      -0.30000000000000004,
+      0.1428571428571429
+    ]
+  },
+  "spend": {
+    "openaiUsd": 0,
+    "typesafeUsageUsd": 0.100613856,
+    "note": "Input tokens reported by TypeSafe at benchmark rate $0.042 per million. No provider invoice."
+  },
+  "reviews": [
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "ms": 249.654,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5523,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "ms": 319.899,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5523,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72142,
+      "ms": 196.788,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13010,
+      "findings": [
+        [
+          "packages/core/src/render3/instructions/animation.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/src/render3/node_animations.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/test/acceptance/animation_spec.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72142,
+      "ms": 286.432,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13204,
+      "findings": [
+        [
+          "packages/core/src/render3/instructions/animation.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/src/render3/node_animations.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/test/acceptance/animation_spec.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "ms": 230.327,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 23792,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "ms": 285.569,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 23598,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "ms": 102.089,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11704,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "ms": 134.301,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11995,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "ms": 263.362,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 21806,
+      "findings": [
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "ms": 177.787,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 21709,
+      "findings": [
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "ms": 141.407,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16520,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "ms": 192.003,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16811,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72057,
+      "ms": 70.567,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 683,
+      "findings": [],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72057,
+      "ms": 88.04,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 586,
+      "findings": [],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "ms": 95.621,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6213,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "ms": 169.115,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6213,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "ms": 152.729,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 24336,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "ms": 116.951,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 24045,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "ms": 134.149,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25467,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "ms": 132.213,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25467,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72002,
+      "ms": 93.378,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5984,
+      "findings": [
+        [
+          "packages/platform-server/test/full_app_hydration_spec.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72002,
+      "ms": 102.591,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5887,
+      "findings": [
+        [
+          "packages/platform-server/test/full_app_hydration_spec.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "ms": 206.856,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20136,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "ms": 143.669,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20427,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "ms": 188.935,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 22826,
+      "findings": [
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "ms": 202.909,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 22535,
+      "findings": [
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "ms": 201.465,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20336,
+      "findings": [
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "ms": 123.852,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20724,
+      "findings": [
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "ms": 294.714,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10597,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "ms": 96.235,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10403,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "ms": 95.163,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5504,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "ms": 100.169,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5504,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "ms": 115.4,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25977,
+      "findings": [
+        [
+          "packages/typescript/src/api/async/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/src/api/sync/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "ms": 197.783,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25686,
+      "findings": [
+        [
+          "packages/typescript/src/api/async/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/src/api/sync/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "ms": 108.461,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5477,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "ms": 111.631,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5574,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "ms": 117.47,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16871,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/tools/tests/test/playwright/releaseEffects.webgpu.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "ms": 293.136,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16580,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/tools/tests/test/playwright/releaseEffects.webgpu.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "ms": 191.036,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16587,
+      "findings": [
+        [
+          "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "ms": 145.762,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 17072,
+      "findings": [
+        [
+          "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "ms": 237.574,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5523,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "ms": 280.425,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5523,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72142,
+      "ms": 204.974,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13204,
+      "findings": [
+        [
+          "packages/core/src/render3/instructions/animation.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/src/render3/node_animations.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/test/acceptance/animation_spec.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72142,
+      "ms": 212.155,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13010,
+      "findings": [
+        [
+          "packages/core/src/render3/instructions/animation.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/src/render3/node_animations.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/test/acceptance/animation_spec.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "ms": 298.676,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 23598,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "ms": 207.531,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 23792,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "ms": 282.149,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11995,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "ms": 111.037,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11704,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "ms": 253.358,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 21709,
+      "findings": [
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "ms": 191.918,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 21806,
+      "findings": [
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "ms": 186.299,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16811,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "ms": 157.269,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16520,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72057,
+      "ms": 67.281,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 586,
+      "findings": [],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72057,
+      "ms": 69.674,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 683,
+      "findings": [],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "ms": 93.274,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6213,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "ms": 149.33,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6213,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "ms": 131.483,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 24045,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "ms": 147.266,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 24336,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "ms": 138.884,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25467,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "ms": 123.976,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25467,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72002,
+      "ms": 113.896,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5887,
+      "findings": [
+        [
+          "packages/platform-server/test/full_app_hydration_spec.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72002,
+      "ms": 88.239,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5984,
+      "findings": [
+        [
+          "packages/platform-server/test/full_app_hydration_spec.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "ms": 128.778,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20427,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "ms": 163.443,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20136,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "ms": 273.386,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 22535,
+      "findings": [
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "ms": 183.422,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 22826,
+      "findings": [
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "ms": 209.679,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20724,
+      "findings": [
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "ms": 125.343,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20336,
+      "findings": [
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "ms": 114.971,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10403,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-asserts-internal-calls"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "ms": 121.271,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10597,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "ms": 161.839,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5504,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "ms": 116.419,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5504,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "ms": 132.833,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25686,
+      "findings": [
+        [
+          "packages/typescript/src/api/async/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/src/api/sync/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "ms": 116.062,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25977,
+      "findings": [
+        [
+          "packages/typescript/src/api/async/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/src/api/sync/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "ms": 156.919,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5574,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "ms": 82.765,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5477,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "ms": 127.376,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16580,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/tools/tests/test/playwright/releaseEffects.webgpu.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "ms": 116.655,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16871,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-test-asserts-internal-calls"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "ms": 195.377,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 17072,
+      "findings": [
+        [
+          "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "ms": 129.859,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16587,
+      "findings": [
+        [
+          "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "ms": 256.047,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16811,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "ms": 473.089,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16520,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "ms": 273.446,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 22535,
+      "findings": [
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "ms": 190.766,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 22826,
+      "findings": [
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "ms": 91.305,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5504,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "ms": 152.077,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5504,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "ms": 99.216,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11704,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "ms": 128.378,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11995,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "ms": 168.214,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16871,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/tools/tests/test/playwright/releaseEffects.webgpu.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "ms": 140.176,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16580,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/tools/tests/test/playwright/releaseEffects.webgpu.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "ms": 125.126,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6213,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "ms": 77.701,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6213,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "ms": 117.555,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20427,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "ms": 190.17,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20136,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "ms": 89.454,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5477,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "ms": 84.972,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5574,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "ms": 105.333,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 24336,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "ms": 138.476,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 24045,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "ms": 228.149,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 23598,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "ms": 168.895,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 23792,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72057,
+      "ms": 87.033,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 683,
+      "findings": [],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72057,
+      "ms": 142.861,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 586,
+      "findings": [],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "ms": 94.737,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5523,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "ms": 92.706,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5523,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72002,
+      "ms": 112.317,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5984,
+      "findings": [
+        [
+          "packages/platform-server/test/full_app_hydration_spec.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72002,
+      "ms": 106.73,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5887,
+      "findings": [
+        [
+          "packages/platform-server/test/full_app_hydration_spec.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "ms": 220.963,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 21709,
+      "findings": [
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "ms": 116.791,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 21806,
+      "findings": [
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "ms": 121.01,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20724,
+      "findings": [
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "ms": 181.857,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20336,
+      "findings": [
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "ms": 124.153,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16587,
+      "findings": [
+        [
+          "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "ms": 124.159,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 17072,
+      "findings": [
+        [
+          "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72142,
+      "ms": 94.815,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13204,
+      "findings": [
+        [
+          "packages/core/src/render3/instructions/animation.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/src/render3/node_animations.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/test/acceptance/animation_spec.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72142,
+      "ms": 197.697,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13010,
+      "findings": [
+        [
+          "packages/core/src/render3/instructions/animation.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/src/render3/node_animations.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/test/acceptance/animation_spec.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "ms": 171.425,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25686,
+      "findings": [
+        [
+          "packages/typescript/src/api/async/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/src/api/sync/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "ms": 125.83,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25977,
+      "findings": [
+        [
+          "packages/typescript/src/api/async/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/src/api/sync/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "ms": 107.199,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10597,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "ms": 101.309,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10403,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 3,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "ms": 137.185,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25467,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "ms": 166.558,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25467,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "ms": 339.912,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16520,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19135,
+      "ms": 275.482,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16811,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "ms": 269.712,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 22826,
+      "findings": [
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19106,
+      "ms": 241.507,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 22535,
+      "findings": [
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/src/glTF/2.0/Extensions/KHR_gaussian_splatting_compression_spz.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/loaders/test/unit/glTF/KHR_gaussian_splatting_compression_spz.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "ms": 135.434,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5504,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19228,
+      "ms": 106.07,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5504,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Math/babylon.math.curve3.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "ms": 101.744,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11995,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19205,
+      "ms": 152.221,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11704,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/nativeEngine.fontMetrics.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "ms": 181.216,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16580,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/tools/tests/test/playwright/releaseEffects.webgpu.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19225,
+      "ms": 174.561,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16871,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/WebGPU/webgpuPipelineContext.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/webgpuEngine.releaseEffect.test.ts",
+          "ts-test-asserts-internal-calls"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "ms": 93.092,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6213,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19211,
+      "ms": 90.52,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6213,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "ms": 150.411,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20136,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19157,
+      "ms": 131.714,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20427,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/src/Meshes/GaussianSplatting/gaussianSplattingMeshBase.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.gaussianSplatting.nativeDisableDepthSort.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "ms": 92.773,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5574,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19137,
+      "ms": 105.193,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5477,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/Compression/draco.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "ms": 368.907,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 24045,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19229,
+      "ms": 161.757,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 24336,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Meshes/instancedMesh.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuDrawSubmission.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Meshes/babylon.geometry.drawCache.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "ms": 185.48,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 23792,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19196,
+      "ms": 137.252,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 23598,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/abstractEngine.pure.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/dev/core/src/Engines/webgpuEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/WebGPU/webgpuSnapshotRendering.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Rendering/renderingManager.fastSnapshotClears.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72057,
+      "ms": 149.615,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 586,
+      "findings": [],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72057,
+      "ms": 94.649,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 683,
+      "findings": [],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "ms": 143.922,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5523,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19167,
+      "ms": 79.622,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5523,
+      "findings": [
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.rebuild.test.ts",
+          "ts-test-mocks-own-module"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72002,
+      "ms": 69.013,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5887,
+      "findings": [
+        [
+          "packages/platform-server/test/full_app_hydration_spec.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72002,
+      "ms": 90.036,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5984,
+      "findings": [
+        [
+          "packages/platform-server/test/full_app_hydration_spec.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "ms": 148.61,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 21806,
+      "findings": [
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65447,
+      "ms": 210.815,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 21709,
+      "findings": [
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/src/api/printer.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "ms": 137.207,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20336,
+      "findings": [
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65591,
+      "ms": 125.695,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20724,
+      "findings": [
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "ms": 183.084,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 17072,
+      "findings": [
+        [
+          "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19121,
+      "ms": 149.98,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 16587,
+      "findings": [
+        [
+          "packages/dev/core/src/Materials/Textures/Filtering/hdrIrradianceFiltering.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/dynamicTexture.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/hdrIrradianceFiltering.dispose.test.ts",
+          "ts-test-mocks-own-module"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/proceduralTextureResize.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "angular/angular",
+      "pr": 72142,
+      "ms": 135.504,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13010,
+      "findings": [
+        [
+          "packages/core/src/render3/instructions/animation.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/src/render3/node_animations.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/test/acceptance/animation_spec.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "angular/angular",
+      "pr": 72142,
+      "ms": 99.597,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13204,
+      "findings": [
+        [
+          "packages/core/src/render3/instructions/animation.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/src/render3/node_animations.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/core/test/acceptance/animation_spec.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "ms": 138.473,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25977,
+      "findings": [
+        [
+          "packages/typescript/src/api/async/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/src/api/sync/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "microsoft/TypeScript",
+      "pr": 65589,
+      "ms": 205.33,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25686,
+      "findings": [
+        [
+          "packages/typescript/src/api/async/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/src/api/sync/api.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-commented-out-code"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/typescript/test/async/api.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/typescript/test/sync/api.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "ms": 85.632,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10403,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19100,
+      "ms": 118.488,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10597,
+      "findings": [
+        [
+          "packages/dev/core/src/Meshes/thinInstanceMesh.pure.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-asserts-internal-calls"
+        ],
+        [
+          "packages/dev/core/test/unit/Buffers/babylon.buffer.test.ts",
+          "ts-test-reimplements-logic"
+        ]
+      ],
+      "targetWarning": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "ms": 125.508,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25467,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    },
+    {
+      "rep": 4,
+      "arm": "candidate",
+      "repo": "BabylonJS/Babylon.js",
+      "pr": 19219,
+      "ms": 123.22,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 25467,
+      "findings": [
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/src/Engines/thinNativeEngine.pure.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/dev/core/test/unit/Engines/thinNativeEngine.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-boolean-trap"
+        ],
+        [
+          "packages/dev/core/test/unit/Materials/Textures/rawTexture2DArray.functions.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ],
+      "targetWarning": true
+    }
+  ]
+}

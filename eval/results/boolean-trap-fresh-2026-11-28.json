@@ -1,0 +1,5621 @@
+{
+  "date": "2026-11-28",
+  "baseline": "490a83a4f3a7d66b4f844b97c1f30c1982e859f7",
+  "candidate": "fc749699090c3a6ea423967b91add84ec218f55a",
+  "selection": "Public merged PRs, newest PR numbers first among 100 recent merges per repository, round robin ky, got, zod, query. Exclude prior PR identifiers and exact input hashes. At most 24 changed files, 1\u201312 TS/TSX files with complete additions, 24k characters per file and 80k per PR. Freeze first 46 eligible unique inputs before scoring.",
+  "gateExposure": [
+    {
+      "arm": "baseline",
+      "eligibleFiles": 74,
+      "eligiblePrs": 32
+    },
+    {
+      "arm": "candidate",
+      "eligibleFiles": 0,
+      "eligiblePrs": 0
+    }
+  ],
+  "method": "Two rounds of persistent TypeSafe review workers, jev-latest, default packs, 0.8/0.5 thresholds, 8s timeout. Alternating arm order in seeded PR orders (110/111). Wall time from sending added-only patch to worker receipt, including first worker startup, excluding GitHub and grading. Precision and recall are micro file/rule matches to a blinded gpt-6-luna low-reasoning grader using the unchanged rule questions and negative criteria. Nearest-rank percentiles. Intervals resample PRs with both arms and rounds kept together (3000 samples).",
+  "pooled": {
+    "baseline": {
+      "n": 92,
+      "tp": 140,
+      "fp": 29,
+      "fn": 42,
+      "precision": 0.8284023668639053,
+      "recall": 0.7692307692307693,
+      "p50Ms": 125.529,
+      "p95Ms": 256.837,
+      "usdPerReview": 0.0004732916086956522,
+      "completed": 92,
+      "booleanTrap": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "candidate": {
+      "n": 92,
+      "tp": 140,
+      "fp": 29,
+      "fn": 42,
+      "precision": 0.8284023668639053,
+      "recall": 0.7692307692307693,
+      "p50Ms": 114.704,
+      "p95Ms": 260.342,
+      "usdPerReview": 0.0004667377826086957,
+      "completed": 92,
+      "booleanTrap": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "rounds": [
+    {
+      "baseline": {
+        "n": 46,
+        "tp": 70,
+        "fp": 14,
+        "fn": 21,
+        "precision": 0.8333333333333334,
+        "recall": 0.7692307692307693,
+        "p50Ms": 144.692,
+        "p95Ms": 235.506,
+        "usdPerReview": 0.0004732916086956522,
+        "completed": 46,
+        "booleanTrap": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "candidate": {
+        "n": 46,
+        "tp": 69,
+        "fp": 15,
+        "fn": 22,
+        "precision": 0.8214285714285714,
+        "recall": 0.7582417582417582,
+        "p50Ms": 111.048,
+        "p95Ms": 255.363,
+        "usdPerReview": 0.0004667377826086957,
+        "completed": 46,
+        "booleanTrap": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "baseline": {
+        "n": 46,
+        "tp": 70,
+        "fp": 15,
+        "fn": 21,
+        "precision": 0.8235294117647058,
+        "recall": 0.7692307692307693,
+        "p50Ms": 112.272,
+        "p95Ms": 258.125,
+        "usdPerReview": 0.0004732916086956522,
+        "completed": 46,
+        "booleanTrap": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "candidate": {
+        "n": 46,
+        "tp": 71,
+        "fp": 14,
+        "fn": 20,
+        "precision": 0.8352941176470589,
+        "recall": 0.7802197802197802,
+        "p50Ms": 124.705,
+        "p95Ms": 260.342,
+        "usdPerReview": 0.0004667377826086957,
+        "completed": 46,
+        "booleanTrap": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  ],
+  "pairedDelta95": {
+    "precision": [
+      -0.015005283550545978,
+      0.014611338398597296
+    ],
+    "recall": [
+      -0.01744186046511631,
+      0.015957446808510634
+    ],
+    "p95Ms": [
+      -49.21199999999999,
+      128.38099999999997
+    ],
+    "usdPerReview": [
+      -8.502260869565391e-06,
+      -4.693956521739098e-06
+    ]
+  },
+  "spend": {
+    "openaiGraderUsd": 0.28572390000000003,
+    "graderTokens": {
+      "input": 2193617,
+      "cached": 0,
+      "cacheWrite": 2193068,
+      "output": 23071
+    },
+    "typesafeReviewUsd": 0.08648270400000001,
+    "source": "Returned token usage at benchmark rate card, not invoice."
+  },
+  "cohort": [
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2477,
+      "base": "05b4476913da39a47dd8e20d29e250f28b0a6dca",
+      "head": "ba853a8be56bba7183cc4fedcd3082bfee4d9488",
+      "inputSha256": "a3a2d242e35e9746fef004a580d339b2eb7cd09c76c02001cca0f3b3a8b1ae33",
+      "files": [
+        "source/as-promise/index.ts",
+        "source/as-promise/types.ts",
+        "source/core/errors.ts",
+        "source/core/options.ts",
+        "source/core/response.ts",
+        "source/core/standard-schema.ts",
+        "source/index.ts",
+        "test/error.ts",
+        "test/promise.ts",
+        "test/types/standard-schema.ts"
+      ],
+      "labels": [
+        [
+          "source/core/response.ts",
+          "ts-no-bare-todo"
+        ],
+        [
+          "test/promise.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "test/promise.ts",
+          "ts-test-fixed-sleep"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6772,
+      "base": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+      "head": "8fe17ca883dbfaba4db944bff46bd82a99cd4d6f",
+      "inputSha256": "723fc1bb9260fb0ed916780b8f3e502a419db3a7aa1896f9d1ff799b9213bdda",
+      "files": [
+        "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+        "packages/zod/src/v4/classic/tests/union.test.ts",
+        "packages/zod/src/v4/core/schemas.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12721,
+      "base": "f467a6a061aca15e9d7e004bafe3d521180add88",
+      "head": "49e98c3fcb8906ba4775610bffef97a7f480b3e9",
+      "inputSha256": "3840f5212ea320d09ff50149f95133d02ced40bc064736d8219f018e13963f99",
+      "files": [
+        "packages/query-core/src/__tests__/timeoutManager.test.tsx"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 825,
+      "base": "ecdd45eeaa48cbcbabaa53898dd4a39d1296a694",
+      "head": "2a33b80dbcd0efb5a08b39d141c86ddd6ef90ae6",
+      "inputSha256": "095c722ab1d749d0727612791a7e3c5b0412a6f03745eb089fc8a66a4cd84bd1",
+      "files": [
+        "source/core/Ky.ts",
+        "test/hooks.ts",
+        "test/http-error.ts",
+        "test/retry.ts"
+      ],
+      "labels": [
+        [
+          "test/hooks.ts",
+          "ts-test-fixed-sleep"
+        ],
+        [
+          "test/http-error.ts",
+          "ts-test-real-network"
+        ],
+        [
+          "test/retry.ts",
+          "ts-test-real-clock"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2471,
+      "base": "c6bbb8ada1eeb82dc612ba4a0a9a0851f78b880c",
+      "head": "6855ff16e08ff62a8ad636aef8ef3e9b3ec392d8",
+      "inputSha256": "99c184a43adaf3f1981955fe2d4414c24df4214501f93d2c56baf3385c2e5969",
+      "files": [
+        "source/core/index.ts",
+        "test/retry.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6768,
+      "base": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+      "head": "04ae04c78c58594f35782c72eb7c567458e9ae03",
+      "inputSha256": "d85ca68df3fab9c6c0308e17c9a4e2367bfdd5387ed47838a54d6a01479dd291",
+      "files": [
+        "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 823,
+      "base": "eb5c3eba37451b7a6d598efa23d33c97919ae9e6",
+      "head": "7989686fb83d8dc621427e1d236859938418351a",
+      "inputSha256": "6e87eb97c82d3baed27874d9a346639f958c3a018da77207e88d3395ff39ecad",
+      "files": [
+        "source/core/Ky.ts",
+        "source/errors/HTTPError.ts",
+        "source/types/hooks.ts",
+        "test/hooks.ts",
+        "test/http-error.ts"
+      ],
+      "labels": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/Ky.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "test/http-error.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/http-error.ts",
+          "ts-test-fixed-sleep"
+        ],
+        [
+          "test/http-error.ts",
+          "ts-test-real-clock"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2470,
+      "base": "1d233ba093a588b90acd647384bd709a278aecae",
+      "head": "abdb1ee1202e24c4c011c4d6f64eb24119305f64",
+      "inputSha256": "bf9ae5b9c81d888a81f0495d93f8b2ff8cc845f13d44f82b2682e34c0ce33ab4",
+      "files": [
+        "source/core/index.ts",
+        "test/retry.ts"
+      ],
+      "labels": [
+        [
+          "test/retry.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6765,
+      "base": "5c2b41f2d6f0f5b1fed1bfd66165b74580d60b82",
+      "head": "07891ad05cdd5da43bfd215ca4296b54276e70ff",
+      "inputSha256": "654d8851d9f6c4942a4c8cecb1846658cefb03fc59f33a5f1d2a9b6b95b0dd68",
+      "files": [
+        "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-test-fixed-sleep"
+        ]
+      ]
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12707,
+      "base": "635aad6a95b08dffc91ba1973c043b219f085cd6",
+      "head": "842646c863b54713780025d800e440e0bf4b9bca",
+      "inputSha256": "27b63cba1eb5675a5726a2c508e972c8a5dad6d93916869600a3948b6be2a871",
+      "files": [
+        "packages/react-query-devtools/oxlint.config.ts",
+        "packages/react-query-next-experimental/oxlint.config.ts",
+        "packages/react-query-persist-client/oxlint.config.ts",
+        "packages/react-query/oxlint.config.ts",
+        "packages/react-query/src/HydrationBoundary.tsx",
+        "packages/react-query/src/__tests__/utils.tsx"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 809,
+      "base": "e673eaa6e42e5d96399db7996c9fd940a1cf02c8",
+      "head": "b678b5c6f6d2b3104abd9ce5f8acc595b9cee218",
+      "inputSha256": "88ea3fecc917418ccb17f04be5832289574bfbcb9de8565678dd1254fad742ac",
+      "files": [
+        "source/core/Ky.ts",
+        "test/hooks.ts",
+        "test/stream.ts"
+      ],
+      "labels": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2466,
+      "base": "dd3b295fdc7c921d21fa046003c63cf1f6d14332",
+      "head": "cff8235601d34d4b376b382cb0fb217397faf9fd",
+      "inputSha256": "4f5255a72995add4c2d666c39c070a374dc364a3eadca9cc11967d7d0773f061",
+      "files": [
+        "source/core/index.ts",
+        "source/core/options.ts",
+        "source/create.ts",
+        "source/types.ts",
+        "test/arguments.ts",
+        "test/cache.ts",
+        "test/extend.types.ts",
+        "test/post.ts",
+        "test/redirects.ts",
+        "test/retry.ts",
+        "test/stream.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6764,
+      "base": "00f532f1c59f534168eb13154f91a09e2721a8d1",
+      "head": "0d2cc1bd4d3e1393e5e8e5ee90af915b85a33baf",
+      "inputSha256": "80b523e59df5d80267cf0e5d183c210e97ee322382a2115baae17b7c96c03379",
+      "files": [
+        "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+        "packages/zod/src/v4/core/schemas.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12705,
+      "base": "7ff917a9bcb94540a45d02c3188a6d3d6a368c73",
+      "head": "4736b0173f5abbc17f22de8b70aa06f7744e1934",
+      "inputSha256": "92bc6ed4c94b7fa99ea839be1255b64f90a08f6b91d300a5fa7a74f10382212a",
+      "files": [
+        "packages/query-core/src/query.ts",
+        "packages/query-core/src/types.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 806,
+      "base": "4b6cd2fe28b3b80a95b011de3ad227f89cced25b",
+      "head": "9ae258b5f3301b190a69b227dc1b62d7ec7a8369",
+      "inputSha256": "46ce3fedd925068cdb424a5282a3d115929ac824718662c674078ebd78a950b9",
+      "files": [
+        "source/core/Ky.ts",
+        "test/hooks.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2465,
+      "base": "1e157c43c4395912d66154993875a2a6fb3dbb6e",
+      "head": "ccac4bca5a56d10798e9ba64852eb62f48544293",
+      "inputSha256": "42ae93075124c025943933c8e3d4a86be1490513d9aa767274e4edd005a68b3f",
+      "files": [
+        "source/as-promise/index.ts",
+        "source/core/index.ts",
+        "source/core/options.ts",
+        "source/create.ts",
+        "test/helpers/server-tools.ts",
+        "test/hooks.ts",
+        "test/pagination.ts"
+      ],
+      "labels": [
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6763,
+      "base": "00f532f1c59f534168eb13154f91a09e2721a8d1",
+      "head": "8ac94b72cd7a72634bbbb2070188fce53e79f57d",
+      "inputSha256": "a7b7f4e478da21a9d25d7c4e7ff5d895c4da22477374b7861177a5d2c3a56fd3",
+      "files": [
+        "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-test-title-contradicts-assertions"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12699,
+      "base": "7e97304c0d719e8a5b45816adf1ca21b7b752d6d",
+      "head": "56e8ecbd4234db0ced01a3aa0e378d836781db96",
+      "inputSha256": "da9235c2217524f6c4180a94fc9d182d7b3576bce01ff5645e13ae151c2ad1fd",
+      "files": [
+        "packages/query-devtools/src/Devtools.tsx",
+        "packages/query-devtools/src/__tests__/Devtools.test.tsx"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 801,
+      "base": "4b6cd2fe28b3b80a95b011de3ad227f89cced25b",
+      "head": "dc08c2af23d2e7378b9f042f60a190465e91739f",
+      "inputSha256": "a74d489ef022e6a8de078fb18bdf81fc48366057a89fac2407f0c8af39ef9eee",
+      "files": [
+        "source/utils/type-guards.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6762,
+      "base": "00f532f1c59f534168eb13154f91a09e2721a8d1",
+      "head": "6027714420eda05ed57449373f3f77c9a1ea60a4",
+      "inputSha256": "8e48c6c9a718183c181e0bfe615afff377a67761b9a5cdb77647b71e47a0b47c",
+      "files": [
+        "packages/zod/src/v4/core/compile.ts",
+        "packages/zod/src/v4/core/tests/compile-differential.test.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/core/compile.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 792,
+      "base": "337a1b2cf565d1e327d70377c65ef6c1a6318e70",
+      "head": "0c23316446a8bba4de631168806a9eb79a4fd36f",
+      "inputSha256": "e9fd4128ae28ca18ffe052d6025234223790a1f3a0313d5bd8015016dcd23939",
+      "files": [
+        "source/types/hooks.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6761,
+      "base": "1e099241d9fa2dd2f029dd43a8488ba5ceae1f4e",
+      "head": "895e8c84e7869b043ac769aa4fb05be20ff794e7",
+      "inputSha256": "7d6cdfe73aa328b11356d6c316c83215afc70ad4bc693691c586215bb0aa3e27",
+      "files": [
+        "packages/zod/src/v4/classic/from-json-schema.ts",
+        "packages/zod/src/v4/classic/tests/from-json-schema.test.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/from-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12693,
+      "base": "9cd0abcf0cf31666eeb281fcf92035e474e17969",
+      "head": "03069b86cf16bb03a4dd9575e143e64d0f77f72f",
+      "inputSha256": "e6f7df75c76db3aee2cca904726d77067761911b0d08dbc99258b8354d39d4e0",
+      "files": [
+        "packages/lit-query/src/__tests__/createQueriesController.test-d.ts",
+        "packages/preact-query/src/__tests__/useQueries.test-d.tsx",
+        "packages/react-query/src/__tests__/useQueries.test-d.tsx",
+        "packages/solid-query/src/__tests__/useQueries.test-d.tsx",
+        "packages/svelte-query/tests/createQueries/createQueries.test-d.ts"
+      ],
+      "labels": [
+        [
+          "packages/preact-query/src/__tests__/useQueries.test-d.tsx",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 789,
+      "base": "d8d6cfed4e0d69f1b923f1f7b2e00e5f81345172",
+      "head": "64c84640486d6a4f54d56cb0e261e3d886c325ee",
+      "inputSha256": "ccb43d883de70cf74cbb71605f587f0129c9140d1119ec28fe5b1215cab60e3d",
+      "files": [
+        "source/core/constants.ts",
+        "source/types/options.ts",
+        "source/types/retry.ts",
+        "source/utils/normalize.ts",
+        "test/retry.ts"
+      ],
+      "labels": [
+        [
+          "source/utils/normalize.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2462,
+      "base": "66ca4e025622e1dd71f4e4f13aa6e1b79d61b069",
+      "head": "bed56937b25824eb0b461e08a9eeb66a81f0cb14",
+      "inputSha256": "31a876e590598fb4773df68bc93169f045067a74890fc115a3f3578a35c361a6",
+      "files": [
+        "source/as-promise/index.ts",
+        "source/core/index.ts",
+        "source/core/options.ts",
+        "source/create.ts",
+        "test/arguments.ts",
+        "test/hooks.ts",
+        "test/pagination.ts",
+        "test/redirects.ts",
+        "test/retry.ts",
+        "test/unix-socket.ts"
+      ],
+      "labels": [
+        [
+          "source/core/options.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/unix-socket.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6760,
+      "base": "c5ce5f60c1313d685ad20a2d86ef5db25aafd6fb",
+      "head": "7894e4ebc3cd69df506ee2aabfb562092ea3ef36",
+      "inputSha256": "80de87526d9947dc86b7e5c32afed540d51d332c19d7f1caca2daa8a0b336b6c",
+      "files": [
+        "packages/zod/src/v3/helpers/parseUtil.ts",
+        "packages/zod/src/v3/tests/record.test.ts",
+        "packages/zod/src/v4/classic/tests/record.test.ts",
+        "packages/zod/src/v4/core/compile.ts",
+        "packages/zod/src/v4/core/schemas.ts",
+        "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+        "packages/zod/src/v4/core/util.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v3/helpers/parseUtil.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v3/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 781,
+      "base": "2fe20cb0964ed60db5cb08ba74c184475c630c47",
+      "head": "9dfd3e6b2e9024d5d7d80c2f3735f071a5274091",
+      "inputSha256": "b30c980ab4add0c37fd5da5b2e52ce42c59b633ead9f768937faedee8b5db660",
+      "files": [
+        "source/core/Ky.ts",
+        "source/types/options.ts",
+        "test/main.ts"
+      ],
+      "labels": [
+        [
+          "test/main.ts",
+          "ts-no-bare-todo"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6759,
+      "base": "fef16cba0cf6668eb25ecc32fdfe2ce0a46f6f80",
+      "head": "91be582597bb7abdbeda22a5c546c37126c211db",
+      "inputSha256": "9ca47c5b11500cfa8300380771a20a05e441cd76c59ea85e44224124449efe45",
+      "files": [
+        "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+        "packages/zod/src/v4/core/json-schema-processors.ts",
+        "packages/zod/src/v4/core/to-json-schema.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 779,
+      "base": "836feb45599e937f50f0d1e51ce4b791188a8c3c",
+      "head": "f5ad950742ffe468fa12f959c64246a30afaeb85",
+      "inputSha256": "6adf0b352becd96611aa05811f8be5060fd5d1dcf0b23bba939cdb6cbcd7ce53",
+      "files": [
+        "source/core/Ky.ts",
+        "source/core/constants.ts",
+        "source/errors/ForceRetryError.ts",
+        "source/index.ts",
+        "source/types/hooks.ts",
+        "source/types/ky.ts",
+        "source/utils/type-guards.ts",
+        "test/hooks.ts",
+        "test/stream.ts"
+      ],
+      "labels": [
+        [
+          "source/types/hooks.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "source/utils/type-guards.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-test-real-clock"
+        ],
+        [
+          "test/stream.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6756,
+      "base": "19c40d2072288b4cafec851e9d056a72a88e5973",
+      "head": "3dd016ec39003e5ff731977853cf88ac5f8a3e4f",
+      "inputSha256": "e93b4888554e32f2e71ad7d19fe133fefaa34d7efa4af62fad49bc507d7d4fdf",
+      "files": [
+        "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+        "packages/zod/src/v4/core/json-schema-processors.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12689,
+      "base": "18d4e183a32d3e27297f93a05e005bd63681e3da",
+      "head": "4a0e0d90c169ce4e1e53c17d4f8850b5d8599a1b",
+      "inputSha256": "fa54944d7887c2b55e708e9e00d21a9597c043fe186aa26466da97c9774b8b4b",
+      "files": [
+        "packages/angular-query/src/__tests__/query-options.test.ts",
+        "packages/preact-query/src/__tests__/useQuery.test.tsx",
+        "packages/query-core/src/__tests__/queriesObserver.test.tsx",
+        "packages/query-core/src/__tests__/queryObserver.test-d.tsx",
+        "packages/query-core/src/__tests__/queryObserver.test.tsx",
+        "packages/query-core/src/queryObserver.ts",
+        "packages/query-core/src/types.ts",
+        "packages/react-query/src/__tests__/useQuery.test.tsx",
+        "packages/svelte-query/tests/createQuery/createQuery.svelte.test.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 775,
+      "base": "1e749ba065b4912e9db5b3517320f4ead4adec74",
+      "head": "f674303cca43b1b8f7f7dfb3cfe47bedafe9b277",
+      "inputSha256": "647777145345720849165cff8aa41c78f70bf9d0d6d9d649d09a516ddc29b2a1",
+      "files": [
+        "source/core/constants.ts",
+        "source/utils/options.ts",
+        "test/fetch.ts"
+      ],
+      "labels": [
+        [
+          "source/utils/options.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/fetch.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2454,
+      "base": "a5b76bffb33d5fa8b0d1393cce410b88e7c2b848",
+      "head": "66b870f503057c2f21936fa3a0b64f9d05bad211",
+      "inputSha256": "b0875b80710ff900b1767307718fdb270b078b7b68da3bd3917a627548c07bb6",
+      "files": [
+        "source/core/options.ts",
+        "test/hooks.ts",
+        "test/normalize-arguments.ts"
+      ],
+      "labels": [
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6755,
+      "base": "19c40d2072288b4cafec851e9d056a72a88e5973",
+      "head": "dd3d90b16e2fa7f6e42be1684cf6b642800b6ef4",
+      "inputSha256": "b02aea7d2afd5534b85727ec9eaacf8f8fc02889f99e5cb105ae1b2e48379539",
+      "files": [
+        "packages/zod/src/v4/core/tests/locales/hy.test.ts",
+        "packages/zod/src/v4/core/tests/locales/parity.test.ts",
+        "packages/zod/src/v4/locales/hy.ts",
+        "packages/zod/src/v4/locales/lt.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/core/tests/locales/hy.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/locales/parity.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 774,
+      "base": "1e749ba065b4912e9db5b3517320f4ead4adec74",
+      "head": "d392c78e20db38088a719bc50a1541b6d04b0ae6",
+      "inputSha256": "cbe5bd2a861e4c80b6169088be5ead683e5bf95895960d2b63adb7c7521caad4",
+      "files": [
+        "source/core/Ky.ts",
+        "source/types/hooks.ts",
+        "test/hooks.ts"
+      ],
+      "labels": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/Ky.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2437,
+      "base": "3b90c761b5442a54e9212f87a3e3bb6f345196e0",
+      "head": "a4b95867d0acef1e84b06bcf749390a33bb78148",
+      "inputSha256": "0e5e2a0cb112b2758a28a3e7e7228e76eea8d9784d01d7db04a7aa31fc6928fc",
+      "files": [
+        "source/core/index.ts",
+        "test/hooks.ts",
+        "test/progress.ts",
+        "test/redirects.ts"
+      ],
+      "labels": [
+        [
+          "source/core/index.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/progress.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6754,
+      "base": "19c40d2072288b4cafec851e9d056a72a88e5973",
+      "head": "43dd9b8c286bc70397d4d01eb2c7b602b92ec590",
+      "inputSha256": "083913e80beaedc15db0096a383997c020359d1c53685d6ac756c6776526ca75",
+      "files": [
+        "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+        "packages/zod/src/v4/core/json-schema-processors.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12687,
+      "base": "d9293be2f5309d762bd53df8f99c1fb953d2f9fd",
+      "head": "c59a5c2a27317c621665c7223aea7ff1c12f19fc",
+      "inputSha256": "28e8440645ba09aeb88dfcd9d93f55020b33ce74536322237207a8a6b6a7887e",
+      "files": [
+        "packages/preact-query/src/__tests__/useSuspenseInfiniteQuery.test-d.tsx",
+        "packages/preact-query/src/__tests__/useSuspenseInfiniteQuery.test.tsx",
+        "packages/preact-query/src/__tests__/useSuspenseQueries.test-d.tsx",
+        "packages/preact-query/src/__tests__/useSuspenseQueries.test.tsx",
+        "packages/preact-query/src/__tests__/useSuspenseQuery.test-d.tsx",
+        "packages/preact-query/src/__tests__/useSuspenseQuery.test.tsx",
+        "packages/preact-query/src/suspense.ts",
+        "packages/preact-query/src/types.ts",
+        "packages/preact-query/src/useSuspenseInfiniteQuery.ts",
+        "packages/preact-query/src/useSuspenseQueries.ts",
+        "packages/preact-query/src/useSuspenseQuery.ts"
+      ],
+      "labels": [
+        [
+          "packages/preact-query/src/suspense.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 773,
+      "base": "1e749ba065b4912e9db5b3517320f4ead4adec74",
+      "head": "9392669ddd4379085ec555d0d9beea03f56c5a37",
+      "inputSha256": "94e259e714499de333fe4624a2832c2f7897eb2177142e50afa3c293d5fa19c4",
+      "files": [
+        "source/core/Ky.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "sindresorhus/got",
+      "pr": 2436,
+      "base": "13c889ddac8854f28bebe4d9bac7807096fa2c52",
+      "head": "f094c62873ae71ad1bfd1224c5ad33330f4b9828",
+      "inputSha256": "6980725db1920f530d42d567df8d3445cb8c265f5eb6801b03cfe7cecb879e7c",
+      "files": [
+        "source/core/index.ts",
+        "source/core/response.ts",
+        "test/response-parse.ts",
+        "test/timings.ts"
+      ],
+      "labels": [
+        [
+          "source/core/index.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6740,
+      "base": "2ec830fd27f54d593d7814b0865c4bc190ae8426",
+      "head": "a08de5ed8462d915fa669e468520f11b86f5526f",
+      "inputSha256": "0ae1bf93cac6a17d8937c130c82f1a7f4ad20576aee0a615eaa6dbaea2fc82db",
+      "files": [
+        "packages/zod/src/v4/classic/tests/lazy.test.ts",
+        "packages/zod/src/v4/core/tests/compile.test.ts",
+        "packages/zod/src/v4/core/util.ts"
+      ],
+      "labels": []
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12686,
+      "base": "05c9cb5670dac3ad8ad5fdbacf5b1b877413fc70",
+      "head": "d726d788a3429adae4b14319e6dcb370bda94831",
+      "inputSha256": "c1dbdd76d12693fa221ed96eef3fc52cc2a25f1bff2752005f555cd1491aa368",
+      "files": [
+        "packages/query-core/src/mutationCache.ts"
+      ],
+      "labels": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 772,
+      "base": "c488be025f9e9fa604febde72274104edbb55376",
+      "head": "f2451d7557c20bcbf26a5d4850cc1e64aa999d1a",
+      "inputSha256": "84a5be3f30a9c2d557b58df1f817ff607b5175379909a5b71c8e44fe4e859fce",
+      "files": [
+        "source/core/Ky.ts",
+        "source/core/constants.ts",
+        "source/types/options.ts",
+        "source/utils/merge.ts",
+        "test/context.ts"
+      ],
+      "labels": [
+        [
+          "source/utils/merge.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "repo": "colinhacks/zod",
+      "pr": 6739,
+      "base": "2ec830fd27f54d593d7814b0865c4bc190ae8426",
+      "head": "99d699b1f4d27ddf3a167f18f7ccc1b7888815f3",
+      "inputSha256": "f9ce8dd81994d5818fc423b9de70a97f058ee90699f73cdaa39b8955fef905e0",
+      "files": [
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/classic/tests/transform.test.ts",
+        "packages/zod/src/v4/core/schemas.ts",
+        "packages/zod/src/v4/core/util.ts",
+        "packages/zod/src/v4/mini/tests/index.test.ts"
+      ],
+      "labels": [
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/mini/tests/index.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "repo": "TanStack/query",
+      "pr": 12683,
+      "base": "b09d8e997c220db9939e749403c6e4eacbd6302b",
+      "head": "f50936e1a761fd3b106521fbbb5e4b72b42616f3",
+      "inputSha256": "fd2c3626e70fd3d05e3989d019990f674ddae35c0837c72f5cf91ab9a18d913d",
+      "files": [
+        "packages/query-core/src/__tests__/cacheGc.test.tsx",
+        "packages/query-core/src/__tests__/mutationCache.test-d.tsx",
+        "packages/query-core/src/mutation.ts",
+        "packages/query-core/src/mutationCache.ts",
+        "packages/query-core/src/query.ts",
+        "packages/query-core/src/queryClient.ts"
+      ],
+      "labels": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "repo": "sindresorhus/ky",
+      "pr": 771,
+      "base": "f0fdbd407504e3d3ed60db7b6460972d5134aef8",
+      "head": "e5c9146b63327253a2e9c26c85f4300dd7d33267",
+      "inputSha256": "28fd6ba64c095706b17882465a96fc2a467e5e67e40b727cf7d4e2e432c98ed6",
+      "files": [
+        "source/core/Ky.ts"
+      ],
+      "labels": []
+    }
+  ],
+  "reviews": [
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 779,
+      "ms": 548.698,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 38208,
+      "findings": [
+        [
+          "source/types/hooks.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "source/utils/type-guards.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/stream.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 779,
+      "ms": 479.123,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 37917,
+      "findings": [
+        [
+          "source/types/hooks.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "source/utils/type-guards.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/stream.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6759,
+      "ms": 211.328,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6397,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6759,
+      "ms": 116.418,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6494,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 775,
+      "ms": 118.717,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7401,
+      "findings": [
+        [
+          "test/fetch.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 775,
+      "ms": 120.053,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7207,
+      "findings": [
+        [
+          "test/fetch.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 771,
+      "ms": 48.75,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 948,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 771,
+      "ms": 55.963,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 948,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6772,
+      "ms": 150.597,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7258,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6772,
+      "ms": 172.244,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7161,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 823,
+      "ms": 163.379,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 19981,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/errors/HTTPError.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "test/http-error.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 823,
+      "ms": 183.759,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20272,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/errors/HTTPError.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "test/http-error.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6739,
+      "ms": 131.396,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11604,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/mini/tests/index.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6739,
+      "ms": 255.363,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11507,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/mini/tests/index.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 809,
+      "ms": 111.048,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 12558,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 809,
+      "ms": 157.902,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 12752,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6740,
+      "ms": 107.185,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6558,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6740,
+      "ms": 108.811,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6461,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6755,
+      "ms": 87.81,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7838,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/tests/locales/hy.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/locales/parity.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6755,
+      "ms": 218.836,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7935,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/tests/locales/hy.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/locales/parity.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12686,
+      "ms": 161.254,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1331,
+      "findings": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12686,
+      "ms": 56.314,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1331,
+      "findings": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12693,
+      "ms": 128.669,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 9261,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12693,
+      "ms": 177.136,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 9261,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6764,
+      "ms": 84.49,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5573,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6764,
+      "ms": 125.835,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5379,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 789,
+      "ms": 138.554,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6845,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 789,
+      "ms": 175.547,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6845,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6756,
+      "ms": 98.595,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4275,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6756,
+      "ms": 80.075,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4275,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6760,
+      "ms": 127.159,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10049,
+      "findings": [
+        [
+          "packages/zod/src/v3/helpers/parseUtil.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v3/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6760,
+      "ms": 217.844,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10049,
+      "findings": [
+        [
+          "packages/zod/src/v3/helpers/parseUtil.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v3/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 825,
+      "ms": 185.076,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 18362,
+      "findings": [
+        [
+          "test/http-error.ts",
+          "ts-test-real-network"
+        ],
+        [
+          "test/retry.ts",
+          "ts-test-cannot-fail"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 825,
+      "ms": 104.78,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 18071,
+      "findings": [
+        [
+          "test/http-error.ts",
+          "ts-test-real-network"
+        ],
+        [
+          "test/retry.ts",
+          "ts-test-cannot-fail"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6754,
+      "ms": 99.676,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4988,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6754,
+      "ms": 145.007,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5182,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6762,
+      "ms": 115.851,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8450,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6762,
+      "ms": 90.607,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8256,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2466,
+      "ms": 194.07,
+      "metrics": {
+        "selectedFiles": 11,
+        "checkedFiles": 11,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 36129,
+      "findings": [
+        [
+          "test/redirects.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2466,
+      "ms": 236.968,
+      "metrics": {
+        "selectedFiles": 11,
+        "checkedFiles": 11,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 36614,
+      "findings": [
+        [
+          "test/redirects.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12707,
+      "ms": 88.23,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4787,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12707,
+      "ms": 89.941,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4787,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6765,
+      "ms": 86.474,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5634,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-test-fixed-sleep"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6765,
+      "ms": 131.566,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5731,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-test-fixed-sleep"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2437,
+      "ms": 164.26,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20308,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2437,
+      "ms": 113.694,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20017,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6761,
+      "ms": 77.162,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5351,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/from-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6761,
+      "ms": 169.941,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5545,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/from-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 801,
+      "ms": 73.775,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1137,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 801,
+      "ms": 79.463,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1137,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12705,
+      "ms": 90.853,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 2401,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12705,
+      "ms": 84.171,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 2401,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6763,
+      "ms": 192.536,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4233,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6763,
+      "ms": 105.91,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4039,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2477,
+      "ms": 203.517,
+      "metrics": {
+        "selectedFiles": 10,
+        "checkedFiles": 10,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 26026,
+      "findings": [
+        [
+          "source/core/response.ts",
+          "ts-no-bare-todo"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2477,
+      "ms": 217.348,
+      "metrics": {
+        "selectedFiles": 10,
+        "checkedFiles": 10,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 26220,
+      "findings": [
+        [
+          "source/core/response.ts",
+          "ts-no-bare-todo"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12687,
+      "ms": 230.068,
+      "metrics": {
+        "selectedFiles": 11,
+        "checkedFiles": 11,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 31640,
+      "findings": [
+        [
+          "packages/preact-query/src/suspense.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12687,
+      "ms": 182.163,
+      "metrics": {
+        "selectedFiles": 11,
+        "checkedFiles": 11,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 31155,
+      "findings": [
+        [
+          "packages/preact-query/src/suspense.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 806,
+      "ms": 109.474,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6145,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 806,
+      "ms": 94.126,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6145,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12683,
+      "ms": 125.529,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10681,
+      "findings": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12683,
+      "ms": 110.417,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10584,
+      "findings": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6768,
+      "ms": 193.412,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7120,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6768,
+      "ms": 114.399,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7314,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2470,
+      "ms": 151.908,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7003,
+      "findings": [
+        [
+          "test/retry.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2470,
+      "ms": 87.908,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6809,
+      "findings": [
+        [
+          "test/retry.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12721,
+      "ms": 0.421,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 0,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12721,
+      "ms": 0.476,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 0,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 792,
+      "ms": 61.545,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1281,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 792,
+      "ms": 106.317,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1281,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2454,
+      "ms": 111.241,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8194,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2454,
+      "ms": 146.873,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8194,
+      "findings": [
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 772,
+      "ms": 126.901,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 12196,
+      "findings": [
+        [
+          "source/types/options.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 772,
+      "ms": 139.774,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11905,
+      "findings": [
+        [
+          "source/types/options.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2436,
+      "ms": 106.456,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13609,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2436,
+      "ms": 144.692,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13803,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2471,
+      "ms": 162.237,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4437,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2471,
+      "ms": 179.755,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4340,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 774,
+      "ms": 108.762,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8757,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/Ky.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 774,
+      "ms": 120.32,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8854,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/Ky.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12699,
+      "ms": 121.735,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 3957,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12699,
+      "ms": 104.93,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 3860,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12689,
+      "ms": 131.27,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 19273,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12689,
+      "ms": 164.128,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 19467,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 781,
+      "ms": 111.121,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7722,
+      "findings": [
+        [
+          "test/main.ts",
+          "ts-no-bare-todo"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 781,
+      "ms": 200.857,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7431,
+      "findings": [
+        [
+          "test/main.ts",
+          "ts-no-bare-todo"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2465,
+      "ms": 201.417,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 28061,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/pagination.ts",
+          "ts-no-hardcoded-secret"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2465,
+      "ms": 235.506,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 28449,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/pagination.ts",
+          "ts-no-hardcoded-secret"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 773,
+      "ms": 66.783,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1555,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 773,
+      "ms": 113.205,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1555,
+      "findings": []
+    },
+    {
+      "rep": 1,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2462,
+      "ms": 434.085,
+      "metrics": {
+        "selectedFiles": 10,
+        "checkedFiles": 10,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 49159,
+      "findings": [
+        [
+          "source/core/options.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/unix-socket.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2462,
+      "ms": 171.052,
+      "metrics": {
+        "selectedFiles": 10,
+        "checkedFiles": 10,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 49935,
+      "findings": [
+        [
+          "source/core/options.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/unix-socket.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6754,
+      "ms": 260.342,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4988,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6754,
+      "ms": 212.909,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5182,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 779,
+      "ms": 305.704,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 38208,
+      "findings": [
+        [
+          "source/types/hooks.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "source/utils/type-guards.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/stream.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 779,
+      "ms": 281.561,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 37917,
+      "findings": [
+        [
+          "source/types/hooks.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "source/utils/type-guards.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/stream.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6755,
+      "ms": 148.123,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7838,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/tests/locales/hy.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/locales/parity.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6755,
+      "ms": 184.278,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7935,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/tests/locales/hy.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/locales/parity.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6762,
+      "ms": 102.904,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8450,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6762,
+      "ms": 117.082,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8256,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6765,
+      "ms": 70.521,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5634,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-test-fixed-sleep"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6765,
+      "ms": 142.993,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5731,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-test-fixed-sleep"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 801,
+      "ms": 74.287,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1137,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 801,
+      "ms": 78.967,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1137,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 771,
+      "ms": 62.437,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 948,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 771,
+      "ms": 65.171,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 948,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 823,
+      "ms": 137.958,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20272,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/errors/HTTPError.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "test/http-error.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 823,
+      "ms": 189.101,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 19981,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/errors/HTTPError.ts",
+          "ts-no-vague-names"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "test/http-error.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2466,
+      "ms": 180.911,
+      "metrics": {
+        "selectedFiles": 11,
+        "checkedFiles": 11,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 36129,
+      "findings": [
+        [
+          "test/redirects.ts",
+          "ts-no-hardcoded-secret"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2466,
+      "ms": 258.125,
+      "metrics": {
+        "selectedFiles": 11,
+        "checkedFiles": 11,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 36614,
+      "findings": [
+        [
+          "test/redirects.ts",
+          "ts-no-hardcoded-secret"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6772,
+      "ms": 85.174,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7258,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6772,
+      "ms": 88.262,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7161,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/union.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 773,
+      "ms": 73.837,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1555,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 773,
+      "ms": 87.186,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1555,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2477,
+      "ms": 188.15,
+      "metrics": {
+        "selectedFiles": 10,
+        "checkedFiles": 10,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 26220,
+      "findings": [
+        [
+          "source/core/response.ts",
+          "ts-no-bare-todo"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2477,
+      "ms": 185.164,
+      "metrics": {
+        "selectedFiles": 10,
+        "checkedFiles": 10,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 26026,
+      "findings": [
+        [
+          "source/core/response.ts",
+          "ts-no-bare-todo"
+        ],
+        [
+          "test/promise.ts",
+          "ts-sequential-await-loop"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12683,
+      "ms": 101.555,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10584,
+      "findings": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12683,
+      "ms": 111.197,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10681,
+      "findings": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6739,
+      "ms": 124.86,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11604,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/mini/tests/index.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6739,
+      "ms": 107.743,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11507,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/transform.test.ts",
+          "ts-sequential-await-loop"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/mini/tests/index.test.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 825,
+      "ms": 181.989,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 18071,
+      "findings": [
+        [
+          "test/http-error.ts",
+          "ts-test-real-network"
+        ],
+        [
+          "test/retry.ts",
+          "ts-test-cannot-fail"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 825,
+      "ms": 132.931,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 18362,
+      "findings": [
+        [
+          "test/http-error.ts",
+          "ts-test-real-network"
+        ],
+        [
+          "test/retry.ts",
+          "ts-test-cannot-fail"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 775,
+      "ms": 199.687,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7401,
+      "findings": [
+        [
+          "test/fetch.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 775,
+      "ms": 217.391,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7207,
+      "findings": [
+        [
+          "test/fetch.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2462,
+      "ms": 207.625,
+      "metrics": {
+        "selectedFiles": 10,
+        "checkedFiles": 10,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 49159,
+      "findings": [
+        [
+          "source/core/options.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/unix-socket.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2462,
+      "ms": 190.849,
+      "metrics": {
+        "selectedFiles": 10,
+        "checkedFiles": 10,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 49935,
+      "findings": [
+        [
+          "source/core/options.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/unix-socket.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 792,
+      "ms": 89.811,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1281,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 792,
+      "ms": 94.642,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1281,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12689,
+      "ms": 150.148,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 19273,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12689,
+      "ms": 128.779,
+      "metrics": {
+        "selectedFiles": 9,
+        "checkedFiles": 9,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 19467,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2471,
+      "ms": 123.187,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4437,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2471,
+      "ms": 108.1,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4340,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6759,
+      "ms": 173.079,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6397,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6759,
+      "ms": 218.82,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6494,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6760,
+      "ms": 102.053,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10049,
+      "findings": [
+        [
+          "packages/zod/src/v3/helpers/parseUtil.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v3/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6760,
+      "ms": 190.282,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 10049,
+      "findings": [
+        [
+          "packages/zod/src/v3/helpers/parseUtil.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v3/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/record.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "ts-test-cannot-fail"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/util.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12721,
+      "ms": 0.416,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 0,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12721,
+      "ms": 1.464,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 0,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6761,
+      "ms": 81.74,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5545,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/from-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6761,
+      "ms": 106.341,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5351,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/from-json-schema.test.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12687,
+      "ms": 165.762,
+      "metrics": {
+        "selectedFiles": 11,
+        "checkedFiles": 11,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 31155,
+      "findings": [
+        [
+          "packages/preact-query/src/suspense.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12687,
+      "ms": 279.051,
+      "metrics": {
+        "selectedFiles": 11,
+        "checkedFiles": 11,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 31640,
+      "findings": [
+        [
+          "packages/preact-query/src/suspense.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 809,
+      "ms": 121.34,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 12752,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 809,
+      "ms": 165.538,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 12558,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-empty-catch"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2470,
+      "ms": 124.705,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6809,
+      "findings": [
+        [
+          "test/retry.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2470,
+      "ms": 107.536,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7003,
+      "findings": [
+        [
+          "test/retry.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6740,
+      "ms": 87.486,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6558,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6740,
+      "ms": 203.116,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6461,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2437,
+      "ms": 263.83,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20017,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2437,
+      "ms": 108.793,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 20308,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/progress.ts",
+          "ts-test-reimplements-logic"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/redirects.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2436,
+      "ms": 99.701,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13803,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2436,
+      "ms": 177.336,
+      "metrics": {
+        "selectedFiles": 4,
+        "checkedFiles": 4,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 13609,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-empty-catch"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "source/core/index.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2465,
+      "ms": 122.789,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 28061,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/pagination.ts",
+          "ts-no-hardcoded-secret"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2465,
+      "ms": 143.353,
+      "metrics": {
+        "selectedFiles": 7,
+        "checkedFiles": 7,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 28449,
+      "findings": [
+        [
+          "source/core/index.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/pagination.ts",
+          "ts-no-hardcoded-secret"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 772,
+      "ms": 256.837,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 12196,
+      "findings": [
+        [
+          "source/types/options.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 772,
+      "ms": 87.562,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 11905,
+      "findings": [
+        [
+          "source/types/options.ts",
+          "ts-no-hardcoded-secret"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "test/context.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 806,
+      "ms": 84.156,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6145,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 806,
+      "ms": 95.685,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6145,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12693,
+      "ms": 140.637,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 9261,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12693,
+      "ms": 114.704,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 9261,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6756,
+      "ms": 82.381,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4275,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6756,
+      "ms": 81.155,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4275,
+      "findings": [
+        [
+          "packages/zod/src/v4/core/json-schema-processors.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/got",
+      "pr": 2454,
+      "ms": 112.272,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8194,
+      "findings": [
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/got",
+      "pr": 2454,
+      "ms": 104.547,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8194,
+      "findings": [
+        [
+          "source/core/options.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12699,
+      "ms": 143.801,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 3860,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12699,
+      "ms": 86.826,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 3957,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 781,
+      "ms": 194.226,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7722,
+      "findings": [
+        [
+          "test/main.ts",
+          "ts-no-bare-todo"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 781,
+      "ms": 97.487,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7431,
+      "findings": [
+        [
+          "test/main.ts",
+          "ts-no-bare-todo"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12686,
+      "ms": 144.184,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1331,
+      "findings": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12686,
+      "ms": 49.462,
+      "metrics": {
+        "selectedFiles": 1,
+        "checkedFiles": 1,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 1331,
+      "findings": [
+        [
+          "packages/query-core/src/mutationCache.ts",
+          "ts-no-explicit-any"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 774,
+      "ms": 103.897,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8854,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/Ky.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 774,
+      "ms": 153.521,
+      "metrics": {
+        "selectedFiles": 3,
+        "checkedFiles": 3,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 8757,
+      "findings": [
+        [
+          "source/core/Ky.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "source/core/Ky.ts",
+          "ts-no-restating-comment"
+        ],
+        [
+          "test/hooks.ts",
+          "ts-no-restating-comment"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6763,
+      "ms": 215.819,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4039,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6763,
+      "ms": 90.834,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4233,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-magic-numbers"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12705,
+      "ms": 150.17,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 2401,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12705,
+      "ms": 77.536,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 2401,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6764,
+      "ms": 205.229,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5379,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6764,
+      "ms": 117.09,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 5573,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/core/schemas.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "colinhacks/zod",
+      "pr": 6768,
+      "ms": 95.672,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7314,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "colinhacks/zod",
+      "pr": 6768,
+      "ms": 87.966,
+      "metrics": {
+        "selectedFiles": 2,
+        "checkedFiles": 2,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 7120,
+      "findings": [
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-explicit-any"
+        ],
+        [
+          "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-non-null-assertion"
+        ],
+        [
+          "packages/zod/src/v4/core/memoizer.ts",
+          "ts-no-vague-names"
+        ]
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "TanStack/query",
+      "pr": 12707,
+      "ms": 91.643,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4787,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "TanStack/query",
+      "pr": 12707,
+      "ms": 132.537,
+      "metrics": {
+        "selectedFiles": 6,
+        "checkedFiles": 6,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 4787,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "repo": "sindresorhus/ky",
+      "pr": 789,
+      "ms": 108.877,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6845,
+      "findings": []
+    },
+    {
+      "rep": 2,
+      "arm": "candidate",
+      "repo": "sindresorhus/ky",
+      "pr": 789,
+      "ms": 139.146,
+      "metrics": {
+        "selectedFiles": 5,
+        "checkedFiles": 5,
+        "failedFiles": 0,
+        "skippedFiles": 0
+      },
+      "errors": [],
+      "tokens": 6845,
+      "findings": []
+    }
+  ]
+}
