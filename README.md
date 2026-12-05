@@ -72,23 +72,24 @@ It complements linters, type checkers and code review; it doesn't replace them.
 Paste this into Claude Code or Codex, from the repo you want checked:
 
 ```text
-Set up jev-lint for me: https://github.com/ckorhonen/jev-lint
-Reuse an existing checkout, or ask me where to clone it. Follow its jev-lint-setup
-skill (.agents/skills/jev-lint-setup/SKILL.md): choose TypeSafe Jev, Cloudflare Clef,
-or OpenAI Decisions, check existing credentials without printing them, show me the
-local dry run, and install the hook once I confirm. Do not create credentials or
-make model requests during setup. Then use its jev-lint-rules skill on this repo:
-read our agent instructions, skills, docs and linter configs, and propose rules
+Set up jev-lint for me using the CLI (`bunx @ckorhonen/jev-lint setup` or `npx @ckorhonen/jev-lint setup`; no clone needed).
+Choose TypeSafe Jev, Cloudflare Clef, or OpenAI Decisions, check existing credentials without
+printing them, show me the local dry run, and install the hook (with `--skills`) once I confirm.
+Do not create credentials or make model requests during setup. Then use the jev-lint-rules skill
+on this repo: read our agent instructions, skills, docs and linter configs, and propose rules
 for me to approve before writing anything.
 ```
 
-For guided setup, run `bun src/setup.ts` from the checkout. It offers TypeSafe
-Jev (default), Cloudflare Clef (`clef`), and OpenAI Decisions (`gpt-6-luna`), checks
-existing credentials, previews the local installer dry run, and asks before
-`--apply`. Pass installer options such as `--claude-only`, `--codex-only`,
-`--project <repo>`, `--pre`, `--async`, or `--skills` to choose the scope.
-`src/install.ts` remains available for manual setup; `src/inventory.ts` lists
-files that describe your team's conventions.
+For guided setup without cloning, run `bunx @ckorhonen/jev-lint setup` (or `npx @ckorhonen/jev-lint setup`).
+It offers TypeSafe Jev (default), Cloudflare Clef (`clef`), and OpenAI Decisions
+(`gpt-6-luna`), checks existing credentials, previews the local installer dry run, and asks
+before `--apply`. When run via `bunx`/`npx`, `--apply` stages the self-contained runtime into
+`~/.local/share/jev-lint/pkg` so installed hooks never depend on an ephemeral package cache.
+Pass installer options such as `--claude-only`, `--codex-only`, `--project <repo>`, `--pre`,
+`--async`, or `--skills` to choose the scope. Other subcommands (`jev-lint check`,
+`jev-lint findings`, `jev-lint audit`, `jev-lint validate`, `jev-lint inventory`,
+`jev-lint upgrade`) work the same way. From a local git checkout, `bun src/setup.ts`,
+`bun src/install.ts`, and `bun src/inventory.ts` continue to work directly.
 
 ## How it works
 
@@ -221,7 +222,14 @@ Most people should use [Set it up with your agent](#set-it-up-with-your-agent) a
 section is the manual reference.
 
 Requires [bun](https://bun.sh) and existing credentials for your selected provider.
-Reuse an existing checkout. Otherwise, choose a parent folder and run:
+Zero-clone install via `bunx` or `npx`:
+
+```sh
+bunx @ckorhonen/jev-lint setup       # interactive provider choice + dry run + confirm
+# or: npx @ckorhonen/jev-lint setup
+```
+
+Or from a local git checkout (for development or pinned checkouts):
 
 ```sh
 git clone https://github.com/ckorhonen/jev-lint
@@ -237,23 +245,26 @@ Keychain service `typesafe-api-key`. Cloudflare needs `CLOUDFLARE_ACCOUNT_ID` an
 `OPENAI_API_KEY` or a mode-600 `OPENAI_API_KEY_FILE`. Setup checks for existing
 credentials without printing them; it does not create credentials or call a model.
 
-For a noninteractive local preview, use `bun src/setup.ts --provider typesafe`
+For a noninteractive local preview, use `bunx @ckorhonen/jev-lint setup --provider typesafe`
 (or `clef` / `decisions`). Add `--apply` to authorize the reviewed local changes.
 The guide accepts the scope and mode flags shown below; network smoke tests stay separate.
 
-All shell examples below run from the jev-lint checkout. Use absolute target-repo
-paths where an example asks for a repo or files. The manual installer checks first
-and writes only with `--apply`, after you approve its preview:
+The manual installer checks first and writes only with `--apply`, after you approve its preview:
 
 ```sh
-bun src/install.ts --skills                 # local dry run; no model request
-bun src/install.ts --apply --skills         # Claude Code + Codex, user-wide
+bunx @ckorhonen/jev-lint install --skills                 # local dry run; no model request
+bunx @ckorhonen/jev-lint install --apply --skills         # Claude Code + Codex, user-wide
 #   --claude-only | --codex-only   --project <repo> (Claude, repo-scoped)   --async (Claude, background)
 ```
 
-**Optional network verification:** `bun src/install.ts --smoke` makes a REAL NETWORK
-request, sending synthetic fixture code and rule questions to the selected provider;
-it may incur charges. Run it only with explicit approval for that provider and
+When run from an ephemeral `bunx`/`npx` cache, `--apply` atomically stages the runtime files
+into `~/.local/share/jev-lint/pkg` (override with `JEV_LINT_INSTALL_DIR`) so installed hooks
+and linked skills keep working after the cache is cleared. From a git checkout, hooks continue
+to point directly at your checkout (`bun src/install.ts ...`).
+
+**Optional network verification:** `bunx @ckorhonen/jev-lint install --smoke` (or `bun src/install.ts --smoke`)
+makes a REAL NETWORK request, sending synthetic fixture code and rule questions to the selected
+provider; it may incur charges. Run it only with explicit approval for that provider and
 transmission. It must flag an empty `catch`; report failures instead of treating
 installation as verified. Honor permission denials; never add a broad Bash allowlist
 or bypass approval or hook trust to make it pass.
@@ -264,11 +275,13 @@ backups; keep other hooks intact.
 The installer reports each actual backup path. Settings files or their agent-config directories that are symlinks are
 refused during preview: review their target and configure that location explicitly.
 
-**Upgrading.** One command pulls this checkout, installs dependencies and re-applies the hooks
+**Upgrading.** One command updates the runtime and re-applies the hooks
 in whatever mode they're in (`--pre`, `--async`, re-check on or off are read back from your
 config), for both Claude Code and Codex:
 
 ```sh
+bunx @ckorhonen/jev-lint@latest upgrade  # package install (re-stages runtime and re-applies hooks)
+# or from a git checkout:
 bun src/install.ts --upgrade
 ```
 
@@ -397,18 +410,21 @@ repo dogfoods it: see [`.jev-lint/`](.jev-lint/).
 ### Learn from what it catches
 
 The hook keeps a local findings log: one line per checked file, with the rules that fired,
-the lines around each flag, latency and tokens. For each finding it records whether the agent **fixed**
-it on a later edit, **kept** it (disagreed or ignored it), or never touched the file again.
-At the end of each turn, a re-check hook (`src/recheck.ts`, installed on `Stop` and
-`SubagentStop` by `install.ts`) looks again at files that still had findings, so almost every
-finding gets a fixed-or-kept outcome. Subagents are tracked separately.
+the lines around each flag, latency and tokens. At the end of the turn, the Stop or SubagentStop hook rechecks pending rules
+against the whole file. **Fixed** means a targeted recheck cleared the warning. **Kept**
+means it still fired. **Unknown** means there is no applicable whole-file result since the
+warning. A later patch to another line leaves it pending. Each subagent is tracked separately.
 
 ```sh
+bun src/findings.ts --rule ts-boolean-trap       # show evidence, recheck result and author feedback
+bun src/findings.ts --mark <id> --as fixed       # credit the warning for a fix; also accepts intentional or dismissed
 bun src/findings.ts --repo /absolute/path/to/target-repo --days 30              # per rule, plus failed checks and judge cost
 bun src/findings.ts --repo /absolute/path/to/target-repo --clusters             # rule × area × test/non-test
 bun src/findings.ts --repo /absolute/path/to/target-repo --compare <rule> --at <date>   # before/after, 95% CI
 bun src/valueAudit.ts --repo /absolute/path/to/target-repo --days 30            # LLM-graded: were the fixed/kept findings worth it?
 ```
+
+A cleared recheck means the rule stopped firing on the whole file. Only mark a warning as fixed when it prompted the change. The [four-PR boolean-trap audit](docs/boolean-trap-review.md) shows how the distinction affects interpretation.
 
 The **value audit** asks `gpt-6-luna` whether a reviewer would have asked for each fixed or
 kept change (bug, security, review comment) or whether it was style or noise; see
@@ -668,6 +684,19 @@ E2E_TAG=practices bun eval/e2e/review.ts # AI review, map findings to rules, rep
 bun eval/bench-rules.ts                   # rules per request vs accuracy, latency, tokens; one call vs parallel
 python3 report/build.py <DepartureMono-Regular.woff2>   # rebuild the notebook
 ```
+
+For a queue of private PR reviews, run `bun src/review.ts` and send one JSON hook event
+per line on stdin. Each line on stdout is a receipt with file counts, findings and errors.
+Use `tool_name: "apply_patch"` with a Codex-format patch (`*** Update File:` and `+` lines) in `tool_input.patch` and set
+`cwd` to the repository. The worker reuses its provider connection, reloads repository
+configuration for each review and sends fresh model requests for each file. Restart it
+after updating built-in rules or provider settings. Each group of up to 16 files shares
+an eight-second deadline by default, with at most eight active hosted TypeSafe requests.
+
+Run `python3 eval/replay-pr-cohort.py --live --provider typesafe` to replay the 46 pinned
+public PRs through the review worker. Add `--edit-hooks` for the installed edit-hook path
+or `--only 'ckorhonen/jev-lint#5'` for one PR. Live replay incurs provider usage.
+
 
 **Rule-pack languages (E2E):** `eval/e2e/tasks.packs.json` has 15 tasks for Python (FastAPI),
 Ruby (ActiveRecord, no full Rails), Kotlin, Rust (Tokio), Bazel (rules_python) and one

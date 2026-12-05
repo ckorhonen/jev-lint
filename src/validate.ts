@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { askNouls } from "./jev";
-import { buildQuestions, type RuleSet, ruleApplies, rulePathsMatch, ruleSetMatches } from "./lint";
+import { assignedCallFor, buildQuestions, type RuleSet, ruleApplies, rulePathsMatch, ruleSetMatches } from "./lint";
 import { loadRepoDir } from "./repoRules";
 
 const BAR = { minPositives: 3, minNegatives: 2, precisionAtHigh: 0.9, recallAtMedium: 0.8, precisionAtMedium: 0.75 };
@@ -56,7 +56,7 @@ const worker = async () => {
     const set = setFor(c.file_path);
     if (!set) continue;
     const state = { language: set.language, file_path: c.file_path, added_code: c.code };
-    const { answers } = await askNouls(state, buildQuestions(set), { timeoutMs: 30_000, retries: 3 });
+    const { answers } = await askNouls(state, buildQuestions(set, assignedCallFor(set, c.code)), { timeoutMs: 30_000, retries: 3 });
     let flagged = false;
     for (const r of set.rules) {
       const p = answers[r.id]?.noul ?? 0;

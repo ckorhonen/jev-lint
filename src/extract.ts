@@ -1,6 +1,13 @@
 // Turns a Claude Code / Codex PostToolUse hook event into the code the edit added.
 
-export type ChangedFile = { filePath: string; addedCode: string; changeKind: "write" | "edit" | "patch" | "recheck" };
+import { unchangedFlagLines } from "./booleanTrapGate";
+
+export type ChangedFile = {
+  filePath: string;
+  unchangedFlagLines?: number[];
+  addedCode: string;
+  changeKind: "write" | "edit" | "patch" | "recheck";
+};
 
 type HookEvent = {
   hook_event_name?: string;
@@ -16,14 +23,22 @@ export function extractChanges(event: HookEvent): ChangedFile[] {
     case "Write":
       return filePath && typeof input.content === "string" ? [{ filePath, addedCode: input.content, changeKind: "write" }] : [];
     case "Edit":
-      return filePath && typeof input.new_string === "string" ? [{ filePath, addedCode: input.new_string, changeKind: "edit" }] : [];
     case "MultiEdit": {
-      const edits = Array.isArray(input.edits) ? input.edits : [];
-      const added = edits
-        .map((e: { new_string?: unknown }) => (typeof e.new_string === "string" ? e.new_string : ""))
-        .filter(Boolean)
-        .join("\n\n");
-      return filePath && added ? [{ filePath, addedCode: added, changeKind: "edit" }] : [];
+      const edits = event.tool_name === "Edit" ? [input] : Array.isArray(input.edits) ? input.edits : [];
+      const parts: string[] = [];
+      const ignored: number[] = [];
+      let start = 0;
+      for (const edit of edits) {
+        if (typeof edit?.new_string !== "string" || (!edit.new_string && event.tool_name === "MultiEdit")) continue;
+        parts.push(edit.new_string);
+        const lines = edit.new_string.split("\n");
+        if (typeof edit.old_string === "string")
+          ignored.push(...unchangedFlagLines(edit.old_string.split("\n"), lines).map((i) => start + i));
+        start += lines.length + 1;
+      }
+      return filePath && parts.length
+        ? [{ filePath, addedCode: parts.join("\n\n"), changeKind: "edit", ...(ignored.length ? { unchangedFlagLines: ignored } : {}) }]
+        : [];
     }
     case "apply_patch": {
       const patch = typeof input.command === "string" ? input.command : typeof input.patch === "string" ? input.patch : "";
@@ -35,27 +50,46 @@ export function extractChanges(event: HookEvent): ChangedFile[] {
 }
 
 // Codex apply_patch format: "*** Add File: p" / "*** Update File: p" sections whose
-// "+" lines are the added code. Deleted files and "-"/context lines are ignored.
+// Only additions enter model input. Removed lines can identify unchanged flag lists within a replacement block.
 export function parseApplyPatch(patch: string): ChangedFile[] {
   const files: ChangedFile[] = [];
-  let current: { filePath: string; lines: string[] } | null = null;
+  let current: { filePath: string; lines: string[]; ignored: number[] } | null = null;
 
+  const removed: string[] = [];
+  let start = 0;
+  const finishBlock = () => {
+    if (current && removed.length) {
+      for (const i of unchangedFlagLines(removed, current.lines.slice(start))) current.ignored.push(start + i);
+    }
+    removed.length = 0;
+    start = current?.lines.length ?? 0;
+  };
   const flush = () => {
-    if (current && current.lines.length) {
-      files.push({ filePath: current.filePath, addedCode: current.lines.join("\n"), changeKind: "patch" });
+    finishBlock();
+    if (current?.lines.length) {
+      files.push({
+        filePath: current.filePath,
+        addedCode: current.lines.join("\n"),
+        changeKind: "patch",
+        ...(current.ignored.length ? { unchangedFlagLines: current.ignored } : {}),
+      });
     }
     current = null;
+    start = 0;
   };
 
   for (const line of patch.split(/\r?\n/)) {
     const header = line.match(/^\*\*\* (Add|Update|Delete) File: (.+)$/);
     if (header) {
       flush();
-      if (header[1] !== "Delete") current = { filePath: header[2].trim(), lines: [] };
+      if (header[1] !== "Delete") current = { filePath: header[2].trim(), lines: [], ignored: [] };
       continue;
     }
-    if (line.startsWith("*** ")) continue; // Begin/End Patch, Move to
-    if (current && line.startsWith("+")) current.lines.push(line.slice(1));
+    if (!current) continue; // Begin/End Patch, Move to
+    if (line.startsWith("+")) current.lines.push(line.slice(1));
+    else if (line.startsWith("-")) {
+      if (line.includes("true") || line.includes("false")) removed.push(line.slice(1));
+    } else finishBlock();
   }
   flush();
   return files;
