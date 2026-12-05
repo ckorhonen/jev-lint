@@ -89,11 +89,16 @@
     },
     {
       "id": "ts-boolean-trap",
+      "gateKind": "positional-booleans",
+      "assignedCallQuestion": "In the added call to {callee}, are arguments {first} and {second} unnamed positional boolean flags?",
       "question": "Does `added_code` call or define a function with two or more boolean positional parameters, so call sites read like `createUser(name, true, false)` and the meaning of each flag is unclear?",
       "true": "A function signature or call passes several bare boolean flags positionally.",
       "false": "Flags are passed in a named options object, or functions take at most one boolean.",
       "fix": "Replace boolean flags with an options object (`{ sendEmail: true }`) or separate functions.",
-      "when": ["\\btrue\\b|\\bfalse\\b|boolean"]
+      "when": [
+        "\\b[\\w$]+\\??\\s*(?::\\s*boolean\\b(?:\\s*=\\s*(?:true|false))?|=\\s*(?:true|false)\\b)\\s*,\\s*(?:[^(){};,]{1,100},\\s*){0,6}\\b[\\w$]+\\??\\s*(?::\\s*boolean\\b(?:\\s*=\\s*(?:true|false))?|=\\s*(?:true|false)\\b)",
+        "[(,]\\s*(?:true\\b|false\\b|![\\w$]+(?:\\.[\\w$]+|\\[[^\\]\\n]+\\])*)\\s*,\\s*(?:[^(){};,]{1,100},\\s*){0,6}(?:true\\b|false\\b|![\\w$]+(?:\\.[\\w$]+|\\[[^\\]\\n]+\\])*)\\s*[,)]"
+      ]
     },
     {
       "id": "react-async-overlap",
