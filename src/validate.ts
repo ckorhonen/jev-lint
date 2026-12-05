@@ -10,7 +10,17 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { askNouls } from "./jev";
-import { assignedCallFor, buildQuestions, type RuleSet, ruleApplies, rulePathsMatch, ruleSetMatches } from "./lint";
+import {
+  assignedCallFor,
+  buildQuestions,
+  type Rule,
+  type RuleSet,
+  ruleApplies,
+  rulePathsMatch,
+  ruleSetMatches,
+  THRESHOLDS,
+  tierFor,
+} from "./lint";
 import { loadRepoDir } from "./repoRules";
 
 const BAR = { minPositives: 3, minNegatives: 2, precisionAtHigh: 0.9, recallAtMedium: 0.8, precisionAtMedium: 0.75 };
@@ -33,7 +43,13 @@ const dir = resolve(positionals[0] ?? ".jev-lint");
 const casesFile = join(dir, "cases.jsonl");
 if (!existsSync(dir)) throw new Error(`no ${dir}`);
 
-const { ruleSets } = loadRepoDir(dir);
+// Grade with the cutoffs the hook uses: a rule's own `thresholds`, overridden by the repo's
+// config.json (merged as in ruleSetFor), falling back to THRESHOLDS (JEV_LINT_HIGH / JEV_LINT_MEDIUM).
+const repo = loadRepoDir(dir);
+const ruleSets = repo.ruleSets.map((set) => ({
+  ...set,
+  rules: set.rules.map((r) => (repo.thresholds?.[r.id] ? { ...r, thresholds: { ...r.thresholds, ...repo.thresholds[r.id] } } : r)),
+}));
 const cases: Case[] = existsSync(casesFile)
   ? readFileSync(casesFile, "utf8")
       .split("\n")
@@ -44,19 +60,26 @@ const cases: Case[] = existsSync(casesFile)
 const setFor = (filePath: string): RuleSet | undefined => ruleSets.find((s) => ruleSetMatches(s, filePath));
 
 const counts: Record<string, Counts> = {};
+const rulesById: Record<string, Rule> = {};
 for (const set of ruleSets)
-  for (const r of set.rules)
+  for (const r of set.rules) {
     counts[r.id] = { pos: 0, neg: 0, gatedMisses: 0, pathMisses: 0, tpHigh: 0, fpHigh: 0, tpMed: 0, fpMed: 0, fnMed: 0 };
+    rulesById[r.id] = r;
+  }
 
 let cleanCases = 0;
 let cleanFlagged = 0;
+// The judge model that answered; a rule's model-specific medium cutoff applies only to it.
+let model: string | undefined;
 const queue = [...cases];
 const worker = async () => {
   for (let c = queue.shift(); c; c = queue.shift()) {
     const set = setFor(c.file_path);
     if (!set) continue;
     const state = { language: set.language, file_path: c.file_path, added_code: c.code };
-    const { answers } = await askNouls(state, buildQuestions(set, assignedCallFor(set, c.code)), { timeoutMs: 30_000, retries: 3 });
+    const response = await askNouls(state, buildQuestions(set, assignedCallFor(set, c.code)), { timeoutMs: 30_000, retries: 3 });
+    const { answers } = response;
+    model ??= response.model;
     let flagged = false;
     for (const r of set.rules) {
       const p = answers[r.id]?.noul ?? 0;
@@ -76,10 +99,12 @@ const worker = async () => {
       else k.neg++;
       // The hook never asks a rule whose `when` gate doesn't match, so a gated-out positive is a miss.
       if (actual && !ruleApplies(r, c.code)) k.gatedMisses++;
-      if (p >= 0.8) actual ? k.tpHigh++ : k.fpHigh++;
-      if (p >= 0.5) actual ? k.tpMed++ : k.fpMed++;
-      if (p < 0.5 && actual) k.fnMed++;
-      flagged ||= p >= 0.5;
+      // The hook's own tiering: "high" is the fix tier; any tier means the finding is shown.
+      const tier = tierFor(p, THRESHOLDS, r.thresholds, response.model);
+      if (tier === "high") actual ? k.tpHigh++ : k.fpHigh++;
+      if (tier) actual ? k.tpMed++ : k.fpMed++;
+      if (!tier && actual) k.fnMed++;
+      flagged ||= tier !== undefined;
     }
     if (!c.labels.some((l) => set.rules.some((r) => r.id === l))) {
       cleanCases++;
@@ -90,7 +115,18 @@ const worker = async () => {
 await Promise.all(Array.from({ length: 6 }, worker));
 
 const ratio = (a: number, b: number) => (b ? a / b : null);
+// A rule's effective cutoffs, as tierFor resolves them. `medium: null` means the rule has no
+// double-check tier, so its "shown" metrics are measured at the high cutoff.
+const cutoffsFor = (r: Rule): { high: number; medium: number | null } => {
+  const high = r.thresholds?.high ?? THRESHOLDS.high;
+  const own = r.thresholds?.medium;
+  const modelCutoff = (byModel: Record<string, number>) => (model && Object.hasOwn(byModel, model) ? byModel[model] : null);
+  const medium = own === null ? null : typeof own === "object" ? modelCutoff(own) : (own ?? THRESHOLDS.medium);
+  return { high, medium: medium !== null && medium < high ? medium : null };
+};
 const report = Object.entries(counts).map(([id, k]) => {
+  const { high, medium } = cutoffsFor(rulesById[id]);
+  const shown = medium ?? high;
   const precisionHigh = ratio(k.tpHigh, k.tpHigh + k.fpHigh);
   const precisionMed = ratio(k.tpMed, k.tpMed + k.fpMed);
   const recallMed = ratio(k.tpMed, k.pos);
@@ -101,15 +137,15 @@ const report = Object.entries(counts).map(([id, k]) => {
     reasons.push(`${k.pos} positives / ${k.neg} negatives (need ≥${BAR.minPositives} / ≥${BAR.minNegatives})`);
   } else {
     if (precisionHigh !== null && precisionHigh < BAR.precisionAtHigh)
-      reasons.push(`precision at p≥0.8 is ${(precisionHigh * 100).toFixed(0)}%`);
+      reasons.push(`precision at p≥${high} is ${(precisionHigh * 100).toFixed(0)}%`);
     if (precisionMed !== null && precisionMed < BAR.precisionAtMedium)
-      reasons.push(`precision at p≥0.5 is ${(precisionMed * 100).toFixed(0)}%`);
-    if ((recallMed ?? 0) < BAR.recallAtMedium) reasons.push(`recall at p≥0.5 is ${((recallMed ?? 0) * 100).toFixed(0)}%`);
+      reasons.push(`precision at p≥${shown} is ${(precisionMed * 100).toFixed(0)}%`);
+    if ((recallMed ?? 0) < BAR.recallAtMedium) reasons.push(`recall at p≥${shown} is ${((recallMed ?? 0) * 100).toFixed(0)}%`);
     if (k.pathMisses) reasons.push(`\`paths\` exclude ${k.pathMisses} positive case(s); widen them or fix the case's file_path`);
     if (k.gatedMisses) reasons.push(`\`when\` gate skips ${k.gatedMisses} positive case(s); widen it`);
     if (reasons.length) verdict = "reword-or-drop";
   }
-  return { id, ...k, precisionHigh, precisionMed, recallMed, verdict, reasons };
+  return { id, high, medium, ...k, precisionHigh, precisionMed, recallMed, verdict, reasons };
 });
 
 const summary = { dir, cases: cases.length, cleanCases, cleanFalseAlarmRate: ratio(cleanFlagged, cleanCases), rules: report };
@@ -118,10 +154,12 @@ if (args.json) {
 } else {
   const pct = (x: number | null) => (x === null ? "  —" : `${(x * 100).toFixed(0)}%`.padStart(4));
   console.log(`${cases.length} cases, ${cleanCases} clean; clean edits flagged: ${pct(summary.cleanFalseAlarmRate)}`);
-  console.log("rule                                     pos neg  P@.8  P@.5  R@.5  verdict");
+  // Cutoffs differ per rule, so each row names its own as high/medium ("—" = no double-check tier).
+  const cut = (x: number | null) => (x === null ? "—" : String(x).replace(/^0\./, "."));
+  console.log("rule                                     pos neg  cutoffs  P@hi P@med R@med  verdict");
   for (const r of report) {
     console.log(
-      `${r.id.padEnd(40)} ${String(r.pos).padStart(3)} ${String(r.neg).padStart(3)}  ${pct(r.precisionHigh)}  ${pct(r.precisionMed)}  ${pct(r.recallMed)}  ${r.verdict}${r.reasons.length ? ` (${r.reasons.join("; ")})` : ""}`,
+      `${r.id.padEnd(40)} ${String(r.pos).padStart(3)} ${String(r.neg).padStart(3)}  ${`${cut(r.high)}/${cut(r.medium)}`.padEnd(7)}  ${pct(r.precisionHigh)}  ${pct(r.precisionMed)}  ${pct(r.recallMed)}  ${r.verdict}${r.reasons.length ? ` (${r.reasons.join("; ")})` : ""}`,
     );
   }
 }
