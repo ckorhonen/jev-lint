@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
 import {
+  chmodSync,
   copyFileSync,
   existsSync,
   lstatSync,
@@ -11,6 +12,7 @@ import {
   realpathSync,
   rmSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -357,4 +359,25 @@ test("--upgrade leaves manual bun.lock edits in place", () => {
   writeFileSync(join(fixture.user, "bun.lock"), manualLock);
   expect(() => upgradeCheckout(fixture.user, fixture.bun)).toThrow("git pull failed");
   expect(readFileSync(join(fixture.user, "bun.lock"), "utf8")).toBe(manualLock);
+});
+
+test("--upgrade leaves a bun.lock executable-bit edit in place", () => {
+  const fixture = upgradeLockfileFixture();
+  const lock = join(fixture.user, "bun.lock");
+  chmodSync(lock, 0o755);
+  expect(() => upgradeCheckout(fixture.user, fixture.bun)).toThrow("git pull failed");
+  expect(lstatSync(lock).mode & 0o111).not.toBe(0);
+  expect(readFileSync(lock, "utf8")).toBe(migratedUpgradeLock);
+});
+
+test("--upgrade leaves a symlinked bun.lock in place", () => {
+  const fixture = upgradeLockfileFixture();
+  const target = join(root, "migrated-lock-target");
+  const lock = join(fixture.user, "bun.lock");
+  writeFileSync(target, migratedUpgradeLock);
+  unlinkSync(lock);
+  symlinkSync(target, lock);
+  expect(() => upgradeCheckout(fixture.user, fixture.bun)).toThrow("git pull failed");
+  expect(lstatSync(lock).isSymbolicLink()).toBe(true);
+  expect(readFileSync(lock, "utf8")).toBe(migratedUpgradeLock);
 });

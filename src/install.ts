@@ -464,8 +464,9 @@ export function upgradeCheckout(repo = REPO, bun = process.execPath): string {
   const names = (output: string) => output.split("\n").filter(Boolean);
   const unstaged = names(git("diff", "--name-only", "--").stdout);
   const staged = names(git("diff", "--cached", "--name-only", "--").stdout);
+  const lockfileMetadata = git("diff", "--summary", "--", "bun.lock").stdout.trim();
   let resetMigration = false;
-  if (staged.length === 0 && unstaged.length === 1 && unstaged[0] === "bun.lock") {
+  if (!lockfileMetadata && staged.length === 0 && unstaged.length === 1 && unstaged[0] === "bun.lock") {
     const base = git("show", "HEAD:bun.lock").stdout;
     const current = readFileSync(join(repo, "bun.lock"), "utf8");
     if (isBunConfigVersionMigration(base, current)) {
