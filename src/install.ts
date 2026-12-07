@@ -523,14 +523,20 @@ function linkSkills(apply: boolean, root = REPO, targets: { claude?: boolean; co
   const source = join(root, ".agents/skills");
   const listFrom = existsSync(source) ? source : join(REPO, ".agents/skills");
   const out: string[] = [];
-  const candidates: Array<{ dir: string; createIfMissing: boolean }> = [{ dir: join(homedir(), ".agents/skills"), createIfMissing: false }];
-  if (targets.claude) candidates.push({ dir: join(homedir(), ".claude/skills"), createIfMissing: true });
-  if (targets.codex) candidates.push({ dir: join(homedir(), ".codex/skills"), createIfMissing: true });
-  for (const { dir, createIfMissing } of candidates) {
+  const candidates = [join(homedir(), ".agents/skills")];
+  if (targets.claude) candidates.push(join(homedir(), ".claude/skills"));
+  if (targets.codex) candidates.push(join(homedir(), ".codex/skills"));
+  for (const dir of candidates) {
     const dirExists = existsSync(dir);
-    if (!dirExists && !createIfMissing) continue;
-    if (lstatSync(dirname(dir), { throwIfNoEntry: false })?.isSymbolicLink() || lstatSync(dir, { throwIfNoEntry: false })?.isSymbolicLink())
-      throw new Error(`${dir} is a symlink; review its target before linking skills`);
+    // Skill locations are independent conveniences: never write through a symlinked config path,
+    // but do not let one unsafe location block the others.
+    if (
+      lstatSync(dirname(dir), { throwIfNoEntry: false })?.isSymbolicLink() ||
+      lstatSync(dir, { throwIfNoEntry: false })?.isSymbolicLink()
+    ) {
+      out.push(`${dir}: skipped (symlinked install path; review its target before linking skills)`);
+      continue;
+    }
     if (!dirExists && apply) mkdirSync(dir, { recursive: true });
     for (const name of readdirSync(listFrom)) {
       const target = join(dir, name);
