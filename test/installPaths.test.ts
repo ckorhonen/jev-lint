@@ -14,7 +14,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { credentialPath, hookGroup, judgeCommandEnv } from "../src/install";
+import { credentialPath, hookGroup, judgeCommandEnv, upgradeCheckout } from "../src/install";
 
 let root: string;
 let cwd: string;
@@ -281,4 +281,80 @@ test("--no-recheck removes old provider rechecks without removing unrelated Stop
   expect(updated.hooks.Stop).toEqual([{ hooks: [{ type: "command", command: "user-stop" }] }]);
   expect(updated.hooks.SubagentStop).toBeUndefined();
   expect(updated.hooks.PostToolUse[0].hooks[0].command).toContain("JEV_LINT_PROVIDER=openai");
+});
+
+type UpgradeFixture = { user: string; seed: string; bun: string; argsLog: string };
+
+const baseUpgradeLock = `{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "fixture",
+      "devDependencies": {
+        "is-number": "^7.0.0",
+      },
+    },
+  },
+  "packages": {
+    "is-number": ["is-number@7.0.0", "", {}, "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng=="],
+  }
+}
+`;
+const migratedUpgradeLock = baseUpgradeLock.replace('  "lockfileVersion": 1,\n', '  "lockfileVersion": 1,\n  "configVersion": 0,\n');
+
+function git(cwd: string, ...args: string[]) {
+  const run = spawnSync("git", args, { cwd, encoding: "utf8" });
+  if (run.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${run.stderr.trim()}`);
+  return run;
+}
+
+function commitAll(cwd: string, message: string) {
+  git(cwd, "add", ".");
+  git(cwd, "-c", "user.name=Jev Test", "-c", "user.email=jev@example.com", "commit", "-m", message);
+}
+
+function upgradeLockfileFixture(): UpgradeFixture {
+  const upstream = join(root, "upstream.git");
+  const seed = join(root, "seed");
+  const user = join(root, "user");
+  mkdirSync(seed);
+  git(root, "init", "--bare", "-b", "main", upstream);
+  git(seed, "init", "-b", "main");
+  writeFileSync(
+    join(seed, "package.json"),
+    '{"name":"fixture","version":"0.0.0","type":"module","devDependencies":{"is-number":"^7.0.0"}}\n',
+  );
+  writeFileSync(join(seed, "bun.lock"), baseUpgradeLock);
+  commitAll(seed, "base before lockfile migration");
+  git(seed, "remote", "add", "origin", upstream);
+  git(seed, "push", "-u", "origin", "main");
+  git(root, "clone", upstream, user);
+
+  writeFileSync(join(user, "bun.lock"), migratedUpgradeLock);
+  writeFileSync(join(seed, "bun.lock"), migratedUpgradeLock);
+  commitAll(seed, "migrate bun lockfile");
+  git(seed, "push");
+
+  const argsLog = join(root, "bun-args.txt");
+  const bun = join(root, "fake-bun");
+  writeFileSync(bun, `#!/bin/sh\nprintf '%s\\n' "$@" > ${argsLog}\n`, { mode: 0o700 });
+  return { user, seed, bun, argsLog };
+}
+
+test("--upgrade discards Bun's generated configVersion lockfile migration before pulling", () => {
+  const fixture = upgradeLockfileFixture();
+  const result = upgradeCheckout(fixture.user, fixture.bun);
+  expect(result).toContain("Bun-generated bun.lock migration");
+  expect(git(fixture.user, "rev-parse", "HEAD").stdout.trim()).toBe(git(fixture.seed, "rev-parse", "HEAD").stdout.trim());
+  expect(git(fixture.user, "status", "--short").stdout).toBe("");
+  expect(readFileSync(join(fixture.user, "bun.lock"), "utf8")).toBe(migratedUpgradeLock);
+  expect(readFileSync(fixture.argsLog, "utf8").trim().split("\n")).toEqual(["install", "--frozen-lockfile", "--silent"]);
+});
+
+test("--upgrade leaves manual bun.lock edits in place", () => {
+  const fixture = upgradeLockfileFixture();
+  const manualLock = migratedUpgradeLock.replace("is-number@7.0.0", "is-number@7.0.1");
+  writeFileSync(join(fixture.user, "bun.lock"), manualLock);
+  expect(() => upgradeCheckout(fixture.user, fixture.bun)).toThrow("git pull failed");
+  expect(readFileSync(join(fixture.user, "bun.lock"), "utf8")).toBe(manualLock);
 });
