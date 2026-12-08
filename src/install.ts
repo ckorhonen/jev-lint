@@ -442,20 +442,46 @@ function readConfig(path: string): HookConfig {
   return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as HookConfig) : {};
 }
 
+const BUN_CONFIG_VERSION_MIGRATION = '  "configVersion": 0,\n';
+
+// Bun 1.4 inserts this metadata line into older lockfiles on a plain install.
+// Only accept a diff whose entire content is that insertion; anything else may be user work.
+export function isBunConfigVersionMigration(base: string, current: string): boolean {
+  if (base.includes('"configVersion"')) return false;
+  const index = current.indexOf(BUN_CONFIG_VERSION_MIGRATION);
+  if (index === -1 || current.indexOf(BUN_CONFIG_VERSION_MIGRATION, index + 1) !== -1) return false;
+  return current.slice(0, index) + current.slice(index + BUN_CONFIG_VERSION_MIGRATION.length) === base;
+}
+
 // --upgrade: in a git checkout, pull and reinstall; in package mode, report the package version.
-function upgradeCheckout(): string {
-  if (!existsSync(join(REPO, ".git"))) {
-    const pkg = JSON.parse(readFileSync(join(REPO, "package.json"), "utf8")) as { version?: string };
+export function upgradeCheckout(repo = REPO, bun = process.execPath): string {
+  if (!existsSync(join(repo, ".git"))) {
+    const pkg = JSON.parse(readFileSync(join(repo, "package.json"), "utf8")) as { version?: string };
     return `package v${pkg.version ?? "0.0.0"}`;
   }
-  const git = (...a: string[]) => spawnSync("git", ["-C", REPO, ...a], { encoding: "utf8" });
+  const git = (...a: string[]) => spawnSync("git", ["-C", repo, ...a], { encoding: "utf8" });
   const before = git("rev-parse", "--short", "HEAD").stdout.trim();
+  const names = (output: string) => output.split("\n").filter(Boolean);
+  const unstaged = names(git("diff", "--name-only", "--").stdout);
+  const staged = names(git("diff", "--cached", "--name-only", "--").stdout);
+  const lockfileMetadata = git("diff", "--summary", "--", "bun.lock").stdout.trim();
+  let resetMigration = false;
+  if (!lockfileMetadata && staged.length === 0 && unstaged.length === 1 && unstaged[0] === "bun.lock") {
+    const base = git("show", "HEAD:bun.lock").stdout;
+    const current = readFileSync(join(repo, "bun.lock"), "utf8");
+    if (isBunConfigVersionMigration(base, current)) {
+      const restore = git("restore", "--worktree", "--", "bun.lock");
+      if (restore.status !== 0) throw new Error(`could not reset Bun-generated bun.lock migration: ${restore.stderr.trim()}`);
+      resetMigration = true;
+    }
+  }
   const pull = git("pull", "--ff-only", "--quiet");
   if (pull.status !== 0) throw new Error(`git pull failed: ${pull.stderr.trim() || "not a fast-forward; resolve the checkout by hand"}`);
   const after = git("rev-parse", "--short", "HEAD").stdout.trim();
-  const install = spawnSync(process.execPath, ["install", "--silent"], { cwd: REPO, encoding: "utf8" });
+  const install = spawnSync(bun, ["install", "--frozen-lockfile", "--silent"], { cwd: repo, encoding: "utf8" });
   if (install.status !== 0) throw new Error(`bun install failed: ${install.stderr.trim()}`);
-  return before === after ? `already at ${after}` : `${before} → ${after}`;
+  const result = before === after ? `already at ${after}` : `${before} → ${after}`;
+  return resetMigration ? `${result} (reset Bun-generated bun.lock migration)` : result;
 }
 
 // Main hook on PostToolUse (or PreToolUse with --pre), plus (unless disabled) the end-of-turn re-check on Stop/SubagentStop.
