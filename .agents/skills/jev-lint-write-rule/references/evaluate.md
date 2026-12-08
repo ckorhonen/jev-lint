@@ -19,9 +19,13 @@ Each line is `{"id","file_path","code","labels"}`, where `file_path` is repo-rel
 bun $JEV/src/validate.ts .jev-lint
 ```
 
-A rule is `keep` only if all of these hold:
-- precision is at least 90% at p ≥ 0.8;
-- precision is at least 75% and recall at least 80% at p ≥ 0.5;
+A rule is `keep` only if all of these hold (each rule graded at **its own** cutoffs —
+`bun src/validate.ts` resolves them with `tierFor` in `src/lint.ts`; defaults are
+0.8 / 0.5 and a rule's own `thresholds` override them):
+- precision is at least 90% at p ≥ the rule's high cutoff;
+- precision is at least 75% and recall at least 80% at p ≥ the rule's medium cutoff
+  (its double-check tier; if the rule sets `medium: null` there is no double-check
+  tier and the "shown" metrics are measured at the high cutoff);
 - its `when` gate and `paths` don't exclude any labeled positive;
 - it has enough cases.
 

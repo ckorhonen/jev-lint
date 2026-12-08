@@ -15,7 +15,9 @@ Write down, before running anything:
 - **the judge(s) and exact model ids and settings;**
 - **the rule pack(s);**
 - **the splits;**
-- **the thresholds.** These are fixed a priori: 0.8 "fix", 0.5 "double-check".
+- **the thresholds.** Each rule's own `thresholds` (defaults 0.8 "fix", 0.5 "double-check");
+  they are fixed a priori per rule — `validate.ts` grades each rule at its own cutoffs
+  (issue #8), so record any per-rule override in the setup.
 
 That becomes the notebook entry's "Question" and "Setup". LLM judging roles
 (baseline judge, grader, reviewer, mapper) default to `gpt-6-luna` at
