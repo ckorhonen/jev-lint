@@ -1,0 +1,16 @@
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { RULE_FILES } from "../src/lint";
+
+const activeRuleCount = Object.values(RULE_FILES)
+  .flatMap((sets) => sets.flatMap((set) => set.rules))
+  .filter((rule) => rule.status !== "candidate").length;
+
+describe("site copy", () => {
+  test("rules section count matches the active built-in rules", () => {
+    const html = readFileSync(join(import.meta.dir, "../site/public/index.html"), "utf8");
+    const count = html.match(/Start with (\d+) tested rules across five packs\./)?.[1];
+    expect(count).toBe(String(activeRuleCount));
+  });
+});
