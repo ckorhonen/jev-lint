@@ -612,7 +612,7 @@ overwritten. See [docs/cloudflare-eval.md](docs/cloudflare-eval.md) for limitati
 
 ### OpenAI Decisions (optional)
 
-Set `JEV_LINT_PROVIDER=openai` to use the public beta
+Set `JEV_LINT_PROVIDER=openai` to use the generally available
 [Decisions API](https://developers.openai.com/api/docs/guides/decisions).
 TypeSafe remains the default; Clef remains available independently. This mode uses
 `POST https://api.openai.com/v1/decisions` with `gpt-6-luna`, not Chat Completions

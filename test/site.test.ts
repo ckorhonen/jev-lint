@@ -14,6 +14,12 @@ describe("site copy", () => {
     expect(count).toBe(String(activeRuleCount));
   });
 
+  test("OpenAI Decisions provider label reflects general availability", () => {
+    const html = readFileSync(join(import.meta.dir, "../site/public/index.html"), "utf8");
+    const label = html.match(/OpenAI Decisions API\s*<span>([^<]+)<\/span>/)?.[1];
+    expect(label).toBe("optional");
+  });
+
   test("font license is served with a UTF-8 charset", () => {
     const headers = readFileSync(join(import.meta.dir, "../site/public/_headers"), "utf8");
     const licenseBlock = headers.match(/^\/fonts\/DepartureMono-OFL\.txt\n((?:^[ \t]+[^\n]+\n?)+)/m)?.[1] ?? "";
